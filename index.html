@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מבחן 2 באנגלית – כיתה ו'</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f1f4f0; --card:#fffefb; --ink:#1f2433; --muted:#646b78; --line:#dfe4da;
+  --brand:#1f6f8b; --brand-soft:#dfeff4; --ok:#1f8a4c; --ok-soft:#dff3e6;
+  --bad:#c0392b; --bad-soft:#fbe3df; --warn-soft:#fdf0d5;
+  --easy:#2f9e6b; --mid:#d98a1c; --hard:#c4453a; --all:#6b4fbb; --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Rubik",system-ui,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;line-height:1.5}
+.wrap{max-width:880px;margin:0 auto;padding:20px 14px 60px}
+.en{direction:ltr;unicode-bidi:isolate}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-size:28px;margin:0;font-weight:800}
+.sub{color:var(--muted);margin:4px 0 0;font-size:16px}
+.chip-date{background:var(--ink);color:#fff;border-radius:999px;padding:8px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.howto{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;margin-bottom:16px;font-size:16px}
+.section-title{font-size:15px;font-weight:700;color:var(--muted);margin:22px 4px 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:10px}
+.topic .t-head{display:flex;gap:10px;align-items:center}
+.topic .icon{font-size:26px;width:46px;height:46px;display:grid;place-items:center;background:var(--brand-soft);border-radius:12px;flex:none}
+.topic h3{margin:0;font-size:19px;line-height:1.25}
+.topic p{margin:0;color:var(--muted);font-size:14.5px}
+.levels{display:flex;gap:8px;margin-top:auto}
+.lvl{flex:1;border:0;border-radius:12px;padding:9px 4px 7px;font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.lvl.l0{background:var(--easy)} .lvl.l1{background:var(--mid)} .lvl.l2{background:var(--hard)}
+.lvl .stars{font-size:12px;letter-spacing:1px;min-height:16px}
+.exbtn{border:2px solid var(--brand);background:#fff;color:var(--brand);border-radius:12px;padding:7px 10px;font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.exbtn:hover{background:var(--brand-soft)}
+.wstat{font-size:13px;color:var(--muted)}
+.wbar{height:7px;background:#e3e7dd;border-radius:999px;overflow:hidden;margin-bottom:3px}.wbar>div{height:100%;background:var(--all)}
+.allrow{display:flex;gap:8px}
+.allbtn{flex:1;border:2px solid var(--all);background:#fff;color:var(--all);border-radius:12px;padding:7px 6px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.bigbtn{display:block;width:100%;border:0;border-radius:var(--radius);padding:16px;font:inherit;font-size:20px;font-weight:800;color:#fff;background:linear-gradient(135deg,#1f6f8b,#6b4fbb);cursor:pointer;margin-bottom:10px}
+.resetall{margin-top:26px;text-align:center}
+.linkbtn{background:none;border:0;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer}
+.qbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.back{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+.qtitle{font-weight:700;font-size:17px;flex:1}
+.badge{border-radius:999px;padding:3px 10px;color:#fff;font-size:13px;font-weight:700;margin-inline-start:6px;background:var(--all)}
+.badge.l0{background:var(--easy)} .badge.l1{background:var(--mid)} .badge.l2{background:var(--hard)}
+.progress{height:10px;background:#dde3d6;border-radius:999px;overflow:hidden;margin-bottom:16px}
+.progress>div{height:100%;background:var(--brand);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.qnum{color:var(--muted);font-size:14px;margin-bottom:6px}
+.qtext{font-size:21px;font-weight:500;margin-bottom:14px}
+.qtext .big{font-size:28px;font-weight:800}
+.hint{color:var(--muted);font-size:15px;margin:-6px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 16px;font:inherit;font-size:19px;cursor:pointer;text-align:start}
+.opt.en-opt{direction:ltr;text-align:left}
+.opt:hover:not(:disabled){border-color:var(--brand)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+.speak{border:0;background:var(--brand-soft);border-radius:10px;padding:4px 10px;cursor:pointer;font-size:18px;vertical-align:middle;margin-inline-start:6px}
+.bigspeak{display:block;margin:4px auto 14px;border:0;background:var(--brand);color:#fff;border-radius:999px;padding:14px 26px;font:inherit;font-size:22px;font-weight:800;cursor:pointer}
+input.ans,textarea.ans{width:100%;font:inherit;font-size:22px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:#fff;direction:ltr;text-align:left}
+textarea.ans{min-height:100px;resize:vertical;font-size:19px}
+input.ans:focus,textarea.ans:focus{outline:none;border-color:var(--brand)}
+.mask{direction:ltr;text-align:center;font-size:34px;font-weight:800;letter-spacing:6px;margin:4px 0 14px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:11px 20px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;background:var(--brand);color:#fff}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.fb{margin-top:14px;border-radius:14px;padding:12px 16px;font-size:17px}
+.fb.ok{background:var(--ok-soft);color:#14532d}
+.fb.bad{background:var(--bad-soft);color:#7f1d1d}
+.fb.warn{background:var(--warn-soft);color:#713f12}
+.fb .model{margin-top:6px}
+.fb ul{margin:6px 0 0;padding-inline-start:20px}
+.reading{background:#fbfaf5;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:16px;direction:ltr;text-align:left;font-size:18px;line-height:1.7}
+.reading h4{margin:0 0 6px;font-size:20px}
+.reading .sec{font-weight:700;margin-top:10px}
+.reading p{margin:6px 0}
+.reading .s{border-radius:6px;padding:1px 2px}
+.reading.picking .s{cursor:pointer;background:#eef4fb;box-shadow:inset 0 -2px 0 #c9d6f3}
+.reading .s.ok{background:var(--ok-soft);box-shadow:inset 0 -2px 0 var(--ok)}
+.reading .s.bad{background:var(--bad-soft);box-shadow:inset 0 -2px 0 var(--bad)}
+details.rtg summary{cursor:pointer;color:var(--brand);font-weight:700;margin-bottom:8px}
+.tf{display:flex;gap:10px}.tf .opt{flex:1;text-align:center;direction:ltr}
+.step{font-weight:700;margin:16px 0 8px}
+.ex-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.ex-head h2{margin:0;font-size:24px;flex:1}
+.ex-sec{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:12px 0}
+.ex-sec h3{margin:0 0 8px;font-size:19px;color:var(--brand)}
+.ex-sec p{margin:6px 0}
+.ex-sec ul,.ex-sec ol{margin:6px 0;padding-inline-start:22px}
+.ex-sec li{margin:4px 0}
+.key{background:var(--warn-soft);border-right:4px solid var(--mid);border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:500}
+table.rt{width:100%;border-collapse:collapse;margin:8px 0;font-size:16.5px}
+table.rt th,table.rt td{border:1px solid var(--line);padding:6px 8px;text-align:start;vertical-align:top}
+table.rt th{background:var(--brand-soft)}
+table.rt td.e{direction:ltr;text-align:left;font-weight:700}
+.wordlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin-top:6px}
+.wordlist div{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f7f8f3;border-radius:10px;padding:6px 10px}
+.wordlist .w{direction:ltr;font-weight:700}
+.wordlist .w.star{color:#b0400f}
+.ex-start{display:flex;gap:8px;margin:18px 0 6px;flex-wrap:wrap}
+.modal{position:fixed;inset:0;background:rgba(20,24,35,.45);display:flex;align-items:flex-start;justify-content:center;padding:20px 10px;overflow:auto;z-index:50}
+.modal .inner{background:var(--bg);border-radius:18px;max-width:860px;width:100%;padding:18px}
+.sum{text-align:center}
+.sum .score{font-size:56px;font-weight:800;margin:6px 0}
+.sum .bigstars{font-size:40px;letter-spacing:6px}
+.mist{text-align:start;margin-top:18px}
+.mist li{margin-bottom:6px}
+@media (max-width:520px){ body{font-size:17px} h1{font-size:23px} .qtext{font-size:19px} .card{padding:15px} .mask{font-size:28px;letter-spacing:4px} }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ================= עזרים ================= */
+const $=(s,el=document)=>el.querySelector(s);
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function sample(a,n){return shuffle(a).slice(0,n);}
+function pick(a){return a[Math.floor(Math.random()*a.length)];}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+const en=s=>`<span class="en">${s}</span>`;
+let EN_VOICE=null;
+function findVoice(){try{const v=speechSynthesis.getVoices();EN_VOICE=v.find(x=>/^en-(US|GB)/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}catch(e){}}
+if(typeof speechSynthesis!=="undefined"){findVoice();speechSynthesis.onvoiceschanged=findVoice;}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);if(EN_VOICE)u.voice=EN_VOICE;u.lang=EN_VOICE?EN_VOICE.lang:"en-US";u.rate=.8;speechSynthesis.speak(u);}catch(e){}}
+const canSpeak=typeof window!=="undefined"&&"speechSynthesis" in window;
+const spk=t=>canSpeak?`<button class="speak" title="השמע" onclick="speak(${esc(JSON.stringify(t))})">🔊</button>`:"";
+const LS="eng6t2_progress_v1", WK="eng6t2_words_v1";
+function loadProg(){try{return JSON.parse(localStorage.getItem(LS))||{};}catch(e){return {};}}
+function saveProg(p){try{localStorage.setItem(LS,JSON.stringify(p));}catch(e){}}
+function loadW(){try{return JSON.parse(localStorage.getItem(WK))||{};}catch(e){return {};}}
+function markWord(k,ok){const m=loadW();if(ok)m[k]=1;else delete m[k];try{localStorage.setItem(WK,JSON.stringify(m));}catch(e){}}
+
+/* ================= רשימות המילים (לפי דף החומר) – * = צריך לדעת לכתוב ================= */
+const W12=[["afraid*","מפחד"],["anything","משהו / שום דבר"],["Dear","יקר/ה (בפתיחת מכתב)"],["glad","שמח"],["to hit","להכות, לפגוע"],["an island","אי"],
+ ["to leave*","לעזוב, לצאת"],["to love","לאהוב"],["million","מיליון"],["to order (pizza)","להזמין (פיצה)"],["to pick","לבחור, לקטוף"],["popular","פופולרי, אהוב"],["a team*","קבוצה"],
+ ["about*","בערך / על"],["clever","חכם"],["to decide","להחליט"],["famous*","מפורסם"],["a mountain","הר"],["nature","טבע"],["a reason*","סיבה"],
+ ["to return","לחזור, להחזיר"],["saw","ראה (עבר של see)"],["several","כמה, אחדים"],["still","עדיין"],["the cold","הקור"],["thousand*","אלף"]];
+const W22=[["beautiful*","יפה"],["big","גדול"],["busy","עסוק"],["careful*","זהיר"],["clean*","נקי"],["dirty*","מלוכלך"],["fat","שמן"],["friendly","ידידותי"],["funny","מצחיק"],
+ ["happy","שמח"],["interesting*","מעניין"],["nice","נחמד"],["quiet*","שקט"],["quick*","מהיר"],["sad","עצוב"],["strong*","חזק"],["thin","רזה"]];
+const W34=[["against","נגד"],["all the time","כל הזמן"],["to collect","לאסוף"],["a competition*","תחרות"],["could","יכול היה, יכולתי"],["instead*","במקום"],["to mean","להתכוון, פירושו"],
+ ["a message","הודעה"],["only","רק"],["perfect*","מושלם"],["a pocket","כיס"],["so","אז, לכן / כל כך"],["tasty*","טעים"]];
+const W54=[["all sorts of","כל מיני"],["alone*","לבד"],["except for","חוץ מ..."],["to grow up","לגדול, להתבגר"],["a job","עבודה, משרה"],["to join","להצטרף"],["most*","רוב / הכי"],
+ ["online*","ברשת, באינטרנט"],["to pick... up","להרים / לאסוף (מישהו)"],["reading (n)","קריאה"],["to remind*","להזכיר"],["soap*","סבון"],["a walk (n)","הליכה, טיול רגלי"],["while*","בזמן ש..."]];
+const W62=[["as... as","...כמו (as tall as = גבוה כמו)"],["a dream","חלום"],["during*","במהלך, במשך"],["each*","כל אחד"],["a helicopter","מסוק"],["huge*","ענק"],["to imagine","לדמיין"],
+ ["a model","דגם, מודל"],["a piece","חתיכה, חלק"],["a police officer","שוטר, שוטרת"],["a project*","פרויקט"],["a size*","גודל, מידה"],["spare time","זמן פנוי"],["very much","מאוד"]];
+const ALLW=[...W12,...W22,...W34,...W54,...W62];
+const clean=w=>w.replace("*","");
+const STAR=ALLW.filter(w=>w[0].includes("*")).map(([e,h])=>[clean(e),h]);
+const bare=w=>clean(w).replace(/^(to|a|an|the) /,"").replace(/ \(.*\)$/,"");   // afraid, competition...
+
+/* ================= מחולל שאלות אוצר מילים ================= */
+function pickWords(list,n,dir){const m=loadW();const un=shuffle(list.filter(w=>!m[dir+":"+clean(w[0])])),dn=shuffle(list.filter(w=>m[dir+":"+clean(w[0])]));return [...un,...dn].slice(0,n);}
+function genEnHe(list,n){return pickWords(list,n,"eh").map(([e,h])=>{const E=clean(e);const wrong=sample(list.filter(x=>x[0]!==e&&x[1]!==h),3).map(x=>x[1]);
+  return {t:"mc",q:`מה הפירוש של ${en(`<span class="big">${esc(E)}</span>`)}? ${spk(E)}`,o:[h,...wrong],ans:`${E} = ${h}`,mkey:"eh:"+E};});}
+function genHeEn(list,n){return pickWords(list,n,"he").map(([e,h])=>{const E=clean(e);const wrong=sample(list.filter(x=>x[0]!==e&&x[1]!==h),3).map(x=>clean(x[0]));
+  return {t:"mc",q:`איך אומרים באנגלית: <span class="big">${esc(h)}</span>?`,o:[E,...wrong],enOpts:true,ans:`${h} = ${E}`,mkey:"he:"+E};});}
+const mcEn=(q,o,ex)=>({t:"mc",q:en(esc(q)),o,enOpts:true,ex,ans:q.replace(/_{3}/,o[0])});
+
+/* משפטי השלמה */
+const S12=[
+ mcEn("My little sister is ___ of big dogs.",["afraid","glad","famous","popular"]),
+ mcEn("I'm ___ you can come to my party!",["glad","afraid","still","clever"]),
+ mcEn("Japan is made of many ___s.",["island","mountain","team","reason"]),
+ mcEn("More than 126 ___ people live in Japan.",["million","several","about","still"]),
+ mcEn("Let's ___ a pizza for dinner.",["order","hit","leave","return"]),
+ mcEn("Pizza is very ___. Everybody loves it.",["popular","afraid","clever","still"]),
+ mcEn("Our basketball ___ won the game!",["team","reason","nature","island"]),
+ mcEn("Monkeys are ___ animals. They can learn new things.",["clever","afraid","still","several"]),
+ mcEn("Mount Fuji is a ___ mountain in Japan.",["famous","afraid","glad","several"]),
+ mcEn("Tell me the ___. Why are you late?",["reason","team","nature","island"]),
+ mcEn("It's 8:00 and you're ___ in bed!",["still","about","several","anything"]),
+ mcEn("We ___ home at 7:30 every morning.",["leave","order","pick","hit"]),
+ mcEn("There are about one hundred ___ snow monkeys in Japan.",["thousand","million","several","about"]),
+ mcEn("Snow monkeys can live in ___.",["the cold","the reason","the team","anything"]),
+ mcEn("Yesterday I ___ a snow monkey at the zoo.",["saw","return","leave","decide"]),
+ mcEn("I'm not hungry. I don't want ___.",["anything","several","million","about"]),
+];
+const S22=[
+ mcEn("Please be ___ – the floor is wet!",["careful","dirty","fat","busy"]),
+ mcEn("Wash your hands. They are ___!",["dirty","clean","quiet","strong"]),
+ mcEn("The library is very ___. Nobody talks.",["quiet","funny","busy","strong"]),
+ mcEn("A cheetah is very ___. It runs fast.",["quick","thin","dirty","sad"]),
+ mcEn("This book is very ___. I want to read it again.",["interesting","dirty","fat","quiet"]),
+ mcEn("My dad is very ___. He can carry the heavy box.",["strong","thin","quiet","sad"]),
+ mcEn("Mom can't talk now. She is ___.",["busy","clean","quick","funny"]),
+ mcEn("The new park is so ___ – full of flowers!",["beautiful","dirty","busy","sad"]),
+ {t:"mc",q:`מה ההפך של ${en("<b>clean</b>")}?`,o:["dirty","quiet","busy","nice"],enOpts:true},
+ {t:"mc",q:`מה ההפך של ${en("<b>fat</b>")}?`,o:["thin","strong","big","quick"],enOpts:true},
+ {t:"mc",q:`מה ההפך של ${en("<b>happy</b>")}?`,o:["sad","funny","glad","friendly"],enOpts:true},
+ {t:"mc",q:`מה ההפך של ${en("<b>quiet</b>")}?`,o:["noisy","quick","clean","careful"],enOpts:true},
+];
+const S34=[
+ mcEn("Our class won the singing ___!",["competition","pocket","message","model"]),
+ mcEn("I don't like tea. Can I have juice ___?",["instead","only","against","so"]),
+ mcEn("This cake is very ___. Can I have more?",["tasty","against","perfect","only"]),
+ mcEn("You got 100 on the test! It's ___!",["perfect","tasty","against","instead"]),
+ mcEn("My brother likes to ___ stamps from all over the world.",["collect","mean","could","join"]),
+ mcEn("I sent you a ___ on WhatsApp.",["message","pocket","competition","soap"]),
+ mcEn("He keeps his phone in his ___.",["pocket","message","project","dream"]),
+ mcEn("Our team played ___ the best team in the city.",["against","instead","only","so"]),
+ mcEn("I have ___ one brother – no sisters.",["only","so","against","instead"]),
+ mcEn("He talks on the phone ___ – day and night!",["all the time","instead","against","only"]),
+ mcEn("When I was five, I ___ swim.",["could","mean","collect","join"]),
+ mcEn("It was raining, ___ we stayed at home.",["so","instead","against","only"]),
+ mcEn("What does this word ___?",["mean","collect","could","order"]),
+];
+const S54=[
+ mcEn("I don't like to be ___. I like to be with friends.",["alone","online","most","while"]),
+ mcEn("___ of the kids in my class have a phone.",["Most","Alone","While","Each"]),
+ mcEn("You can buy this book ___ – on the internet.",["online","alone","instead","while"]),
+ mcEn("Please ___ me to call Grandma tonight.",["remind","join","grow up","collect"]),
+ mcEn("Wash your hands with ___ and water.",["soap","pocket","piece","dream"]),
+ mcEn("I listen to music ___ I do my homework.",["while","most","alone","except for"]),
+ mcEn("Everybody came to the party ___ Dan. He was sick.",["except for","all sorts of","while","instead"]),
+ mcEn("When I ___, I want to be a doctor.",["grow up","pick up","join","remind"]),
+ mcEn("Do you want to ___ our football team?",["join","remind","grow up","imagine"]),
+ mcEn("There are ___ animals in the zoo: lions, monkeys, birds...",["all sorts of","except for","most","while"]),
+ mcEn("Mom ___ me ___ from school every day at 2:00.",["picks … up","grows … up","joins … in","reminds … of"]),
+ mcEn("Let's go for a ___ in the park.",["walk","job","soap","reading"]),
+ mcEn("My sister's ___ is in a bank. She works there.",["job","walk","soap","reading"]),
+];
+const S62=[
+ mcEn("An elephant is ___. It's very, very big!",["huge","each","during","spare"]),
+ mcEn("I fell asleep ___ the movie.",["during","each","huge","as"]),
+ mcEn("___ student has a book.",["Each","During","Huge","Very much"]),
+ mcEn("What ___ are your shoes? – 36.",["size","dream","piece","model"]),
+ mcEn("We are doing a science ___ about the sun.",["project","helicopter","pocket","piece"]),
+ mcEn("A ___ can fly up and down, but it has no wings.",["helicopter","model","police officer","project"]),
+ mcEn("Can I have a ___ of cake, please?",["piece","size","dream","walk"]),
+ mcEn("The ___ helped the old woman cross the street.",["police officer","helicopter","model","project"]),
+ mcEn("In my ___ time I play football.",["spare","huge","each","only"]),
+ mcEn("I love you ___!",["very much","each","during","huge"]),
+ mcEn("My brother is ___ tall ___ my dad.",["as … as","so … so","very … much","each … each"]),
+ mcEn("___ you can fly like a bird!",["Imagine","Remind","Collect","Join"]),
+ mcEn("Last night I had a strange ___.",["dream","size","piece","pocket"]),
+ mcEn("He built a ___ of a ship with 500 pieces.",["model","size","walk","soap"]),
+];
+
+/* ================= איות – 30 המילים המודגשות ================= */
+const MIS={afraid:["afriad","afraed","afrade"],leave:["leev","laeve","leve"],team:["teem","taem","tem"],about:["abaut","abowt","abuot"],famous:["famus","famos","faimous"],
+ reason:["reeson","raeson","reasen"],thousand:["thausand","thousend","tousand"],beautiful:["beutiful","beautifull","beatiful"],careful:["carefull","carful","caerful"],
+ clean:["cleen","clen","claen"],dirty:["durty","dirtey","derty"],interesting:["intresting","interisting","intersting"],quiet:["quite","qiuet","queit"],quick:["qwick","quik","kwick"],
+ strong:["strang","stronge","srtong"],competition:["compitition","competision","competetion"],instead:["insted","instaed","instid"],perfect:["perfeckt","purfect","perfekt"],
+ tasty:["tastey","taisty","tastie"],alone:["alon","allone","aloan"],most:["moast","mosst","moste"],online:["onlain","onlin","onnline"],remind:["remaind","rimind","remined"],
+ soap:["sope","soop","saop"],while:["wile","whiel","whyle"],during:["doring","durring","juring"],each:["eech","eatch","aech"],huge:["hudge","huje","hiuge"],
+ project:["progect","projekt","prodject"],size:["sise","saiz","syze"]};
+const TIP={afraid:"ai באמצע – כמו rain",leave:"ea = \"אי\" ארוך, ובסוף e שקטה",team:"ea = \"אי\" ארוך",about:"ou = \"אאו\" – כמו out",famous:"ous בסוף – כמו in dangerous",
+ reason:"ea = \"אי\" ארוך",thousand:"ou בהתחלה (thou) – כמו house",beautiful:"beau = \"ביו\": b-e-a-u, ו-ful בסוף עם l אחת",careful:"care + ful – l אחת בלבד!",
+ clean:"ea = \"אי\" ארוך",dirty:"ir = \"אר\" – כמו bird, girl",interesting:"inter + est + ing – אל תדלגו על e",quiet:"qu-i-e-t (שקט). לא quite (די, למדי)!",
+ quick:"qu בהתחלה ו-ck בסוף",strong:"str + ong",competition:"com-pe-ti-tion – tion בסוף נשמע \"שן\"",instead:"in + stead – ea נשמע \"אֶ\"",perfect:"per + fect",
+ tasty:"taste בלי e + y",alone:"a + lone – e שקטה בסוף",most:"m-o-s-t, בלי a",online:"on + line – שתי מילים מוכרות!",remind:"re + mind (מוח) – \"להחזיר למוח\"",
+ soap:"oa = \"או\" – כמו boat",while:"wh בהתחלה, ו-e שקטה בסוף",during:"dur + ing – r אחת",each:"ea + ch",huge:"h-u-g-e – e שקטה בסוף (בלי e זה hug = חיבוק!)",
+ project:"pro + ject – j ולא g",size:"z ולא s! ו-e שקטה בסוף"};
+const SPELL_HE=Object.fromEntries(STAR.map(([e,h])=>[bare(e),h]));
+const SPELL_WORDS=Object.keys(MIS);
+function spellMC(w){w=w||pick(SPELL_WORDS);return {t:"mc",q:`איזו מילה כתובה נכון? <b>${SPELL_HE[w]}</b> ${spk(w)}`,o:[w,...MIS[w]],enOpts:true,ex:"💡 "+TIP[w],ans:`${SPELL_HE[w]} = ${w}`,skey:w};}
+function maskWord(w){const idx=[...w].map((c,i)=>i).filter(i=>i>0);const vow=idx.filter(i=>"aeiou".includes(w[i]));const n=Math.min(w.length>6?3:2,idx.length);
+  const hide=new Set(sample(vow.length>=n?vow:idx,n));return [...w].map((c,i)=>hide.has(i)?"_":c).join(" ");}
+function spellFill(w){w=w||pick(SPELL_WORDS);return {t:"type",q:`השלימו את האותיות החסרות וכתבו את כל המילה: <b>${SPELL_HE[w]}</b>`,mask:maskWord(w),a:[w],ex:"💡 "+TIP[w],ans:`${SPELL_HE[w]} = ${w}`,skey:w};}
+function spellDict(w){w=w||pick(SPELL_WORDS);return {t:"type",dict:w,q:`הכתבה: הקשיבו וכתבו את המילה <span style="color:var(--muted);font-size:16px">(רמז: ${SPELL_HE[w]})</span>`,a:[w],ex:"💡 "+TIP[w],ans:`${SPELL_HE[w]} = ${w}`,skey:w};}
+const SPELL_SENT=[["The elephant is ___ (ענק).","huge"],["Be ___ (זהיר) when you cross the street.","careful"],["Our class won the ___ (תחרות)!","competition"],["The soup is very ___ (טעימה).","tasty"],
+ ["I don't like to be ___ (לבד).","alone"],["Please ___ (תזכיר) me to buy milk.","remind"],["Wash your hands with ___ (סבון).","soap"],["I fell asleep ___ (במהלך) the movie.","during"],
+ ["___ (כל) student has a book.","Each"],["What ___ (מידה) are your shoes?","size"],["My little brother is ___ (מפחד) of the dark.","afraid"],["Tom Cruise is a ___ (מפורסם) actor.","famous"],
+ ["The library is ___ (שקט).","quiet"],["Your room is ___ (מלוכלך)! Clean it!","dirty"],["Can I have juice ___ (במקום) tea?","instead"],["You got 100 – it's ___ (מושלם)!","perfect"],
+ ["___ (רוב) kids like pizza.","Most"],["I listen to music ___ (בזמן ש) I study.","while"],["I buy books ___ (ברשת).","online"],["There were about a ___ (אלף) people at the concert.","thousand"],
+ ["We are doing a science ___ (פרויקט).","project"],["What a ___ (יפה) flower!","beautiful"],["What's the ___ (סיבה)? Why are you sad?","reason"],["The cheetah is very ___ (מהיר).","quick"],
+ ["Our ___ (קבוצה) won the game.","team"],["We ___ (יוצאים) home at 7:30.","leave"],["It's ___ (בערך) 5 km from here.","about"],["My dad is very ___ (חזק).","strong"],
+ ["This book is very ___ (מעניין).","interesting"],["Wash the dishes. They must be ___ (נקיים).","clean"]];
+function spellSent(){const [s,w]=pick(SPELL_SENT);return {t:"type",q:`השלימו במילה החסרה:<br>${en("<b>"+esc(s)+"</b>")}`,a:[w],ex:"💡 "+TIP[w.toLowerCase()],ans:s.replace(/___ \(.*?\)/,w),skey:w.toLowerCase(),ci:true};}
+
+/* ================= הבנת הנקרא ================= */
+const TEXT1={title:"The Great Cookie Competition",paras:[
+ ["Every year, the school in Kfar Saba has a baking competition.","This year, twenty kids joined the competition.","Each kid had two hours to bake something tasty."],
+ ["Noa Levi, 12, made chocolate cookies.","\"My grandmother taught me,\" she said.","\"She reminds me all the time to be careful with the oven.\"","Instead of sugar, Noa used honey.","The judges said her cookies were perfect."],
+ ["Tom, 11, wanted to make a huge cake, but during the competition his cake fell on the floor!","He was sad, but he didn't leave.","He decided to make small cupcakes instead.","\"They were not beautiful, but they were very tasty,\" he said, and laughed."],
+ ["At the end, Noa won first prize: a big box of baking things.","Tom won a prize for \"the best team player\" because he helped other kids while he was baking."],
+ ["\"Next year I want to win,\" Tom said.","\"I'm not afraid to try again!\""]]};
+const TEXT2={title:"Email: My New Project",paras:[
+ ["Dear Grandpa,"],
+ ["How are you?","I'm writing to tell you about my new project.","I'm building a model helicopter!","It's a police helicopter, blue and white, just like the one we saw at the air show."],
+ ["The model has 250 pieces.","Some pieces are very small – only the size of a grain of rice (גרגר אורז)!","I work on it during my spare time, after my homework.","It's not easy, but I love it very much."],
+ ["Dad helps me sometimes, but most of the time I work alone.","When I can't find a piece, my little sister helps me look for it.","She is very clever!"],
+ ["When the helicopter is ready, it will be about as big as a shoebox.","I want to put it on the shelf in my room."],
+ ["I can imagine myself flying a real helicopter one day.","Maybe I'll be a police officer, or a pilot.","It's my dream!"],
+ ["Love,","Daniel"]]};
+const TEXT3={title:"KIDS AT WORK",paras:[
+ ["Most kids get pocket money from their parents.","But some kids earn (מרוויחים) their own money.","Here are two of them."],
+ {sec:"Maya, 12, from Haifa"},
+ ["Maya makes soap.","She collects flowers from her garden and puts them in the soap.","\"Each soap has a different smell,\" she says.","Maya sells all sorts of soaps online and at the market on Fridays.","\"I'm saving money for a new computer,\" she explains."],
+ {sec:"Ben, 13, from Tel Aviv"},
+ ["Ben has a job too: he walks dogs.","Every afternoon, he picks up three dogs from his neighbors and takes them for a long walk in the park.","\"I love animals, so it's the perfect job for me,\" he says.","On rainy days, Ben doesn't go alone – his older brother joins him.","While he walks, Ben listens to music."],
+ {sec:"Is it a good idea?"},
+ ["Some parents are against it.","\"Kids need time to play and to read, not to work,\" says one mother.","But Maya and Ben say their jobs are fun.","\"And I learn a lot,\" says Maya.","\"When I grow up, I want to have a big soap company!\""]]};
+const R1=[
+ {t:"tfpick",s:"Twenty kids joined the competition.",a:true,pick:["This year, twenty kids joined the competition."]},
+ mcEn("How long did each kid have to bake?",["two hours","one hour","all day","twenty minutes"]),
+ {t:"tfpick",s:"Noa used sugar in her cookies.",a:false,pick:["Instead of sugar, Noa used honey."]},
+ {t:"open",q:"Who taught Noa to bake?",keys:["grandmother|grandma"],model:"Her grandmother taught her."},
+ mcEn("What happened to Tom's cake?",["It fell on the floor.","It was perfect.","It won first prize.","Noa ate it."]),
+ {t:"tfpick",s:"Tom left the competition.",a:false,pick:["He was sad, but he didn't leave."]},
+ {t:"open",q:"What did Tom make instead of the cake?",keys:["cupcake"],model:"He made small cupcakes."},
+ {t:"open",q:"Why did Tom win a prize?",keys:["help"],model:"Because he helped other kids while he was baking."},
+ {t:"mc",q:`מה פירוש המילה ${en("<b>perfect</b>")} במשפט ${en("The judges said her cookies were perfect.")}?`,o:["מושלם","טעים","גדול","מצחיק"]},
+ mcEn("What can we learn about Tom?",["He doesn't give up.","He is afraid of competitions.","He doesn't like cakes.","He is angry with Noa."]),
+];
+const R2=[
+ mcEn("Who is Daniel writing to?",["his grandpa","his dad","his sister","a police officer"]),
+ mcEn("What is Daniel's new project?",["a model police helicopter","a real helicopter","a shoebox","a school project about pilots"]),
+ {t:"tfpick",s:"The model has 250 pieces.",a:true,pick:["The model has 250 pieces."]},
+ {t:"tfpick",s:"Daniel works on the model in the morning, before school.",a:false,pick:["I work on it during my spare time, after my homework."]},
+ {t:"tfpick",s:"Dad helps Daniel all the time.",a:false,pick:["Dad helps me sometimes, but most of the time I work alone."]},
+ {t:"open",q:"How does Daniel's sister help him?",keys:["look|find|search"],model:"She helps him look for pieces when he can't find them."},
+ {t:"open",q:"Where will Daniel put the helicopter?",keys:["shelf"],model:"He will put it on the shelf in his room."},
+ mcEn("How big will the model be?",["about as big as a shoebox","as big as a real helicopter","as small as a grain of rice","as big as his room"]),
+ {t:"open",q:"What is Daniel's dream?",keys:["fly|pilot|police"],model:"His dream is to fly a real helicopter – to be a pilot or a police officer."},
+ {t:"mc",q:`מה פירוש ${en("<b>spare time</b>")} בטקסט?`,o:["זמן פנוי","שעורי בית","זמן קשה","בוקר"]},
+];
+const R3=[
+ mcEn("Where does Maya sell her soap?",["online and at the market","only at school","only to her family","in a big shop in Tel Aviv"]),
+ {t:"open",q:"What does Maya put in her soap?",keys:["flower"],model:"She puts flowers from her garden in the soap."},
+ {t:"open",q:"Why is Maya saving money?",keys:["computer"],model:"She is saving money for a new computer."},
+ {t:"tfpick",s:"Ben walks five dogs every afternoon.",a:false,pick:["Every afternoon, he picks up three dogs from his neighbors and takes them for a long walk in the park."]},
+ {t:"open",q:"Why is walking dogs the perfect job for Ben?",keys:["love|animal"],model:"Because he loves animals."},
+ {t:"tfpick",s:"Ben's brother joins him on rainy days.",a:true,pick:["On rainy days, Ben doesn't go alone – his older brother joins him."]},
+ mcEn("What does Ben do while he walks?",["He listens to music.","He reads a book.","He makes soap.","He talks on the phone."]),
+ {t:"open",q:"Why are some parents against kids working?",keys:["play|read|time"],model:"Because kids need time to play and to read, not to work."},
+ {t:"tfpick",s:"All parents think it's a good idea for kids to work.",a:false,pick:["Some parents are against it."]},
+ mcEn("What does Maya want to do when she grows up?",["have a big soap company","walk dogs","be a teacher","sell computers"]),
+ {t:"mc",q:`מה פירוש המילה ${en("<b>Most</b>")} במשפט ${en("Most kids get pocket money.")}?`,o:["רוב","כל","מעט","אף אחד"]},
+];
+
+/* ================= נושאים ================= */
+const VOC=(id,icon,title,desc,list,sents)=>({id,group:"א. אוצר מילים – לדעת את הפירוש",icon,title,desc,words:list,
+  levels:[()=>genEnHe(list,10),()=>genHeEn(list,10),()=>shuffle([...sample(sents,8),...genEnHe(list,2)])]});
+const TOPICS=[
+ VOC("w12","🗾","יחידה 1 – A Trip to Japan & Snow Monkeys","עמ' 12 ו-20 · 26 מילים",W12,S12),
+ VOC("w22","🎨","שמות תואר","עמ' 22 · 17 מילים",W22,S22),
+ VOC("w34","🏭","Made in Japan","עמ' 34 · 13 מילים",W34,S34),
+ VOC("w54","🧒","Kids at Work","עמ' 54 · 14 מילים",W54,S54),
+ VOC("w62","🚁","A Model Builder","עמ' 62 · 14 מילים",W62,S62),
+ {id:"spell",group:"ב. כתיבה – 30 המילים המודגשות",icon:"✍️",title:"איות: 30 המילים שצריך לדעת לכתוב",desc:"בחירה ← השלמת אותיות ← הכתבה",spell:true,
+  levels:[()=>sample(SPELL_WORDS,10).map(spellMC),()=>shuffle([...sample(SPELL_WORDS,7).map(spellFill),spellSent(),spellSent(),spellSent()]),()=>shuffle([...sample(SPELL_WORDS,7).map(spellDict),spellSent(),spellSent(),spellSent()])]},
+ {id:"read",group:"ג. הבנת הנקרא",icon:"📖",title:"הבנת הנקרא",desc:"3 טקסטים חדשים ברמת יחידות 1–2",levelNames:["טקסט 1","טקסט 2","טקסט 3"],
+  levels:[()=>R1.map(q=>({...q,text:TEXT1})),()=>R2.map(q=>({...q,text:TEXT2})),()=>R3.map(q=>({...q,text:TEXT3}))]},
+];
+TOPICS.forEach(t=>{ if(t.words){ t.levels[3]=()=>genEnHe(t.words,999); t.levels[4]=()=>genHeEn(t.words,999);} });
+TOPICS[5].levels[3]=()=>shuffle(SPELL_WORDS).map(spellDict);
+const LVL=["קל","בינוני","קשה","כל המילים: אנגלית ← עברית","כל המילים: עברית ← אנגלית"];
+const FINAL={id:"final",title:"מבחן מסכם",icon:"🎯",levels:[]};
+FINAL.levels[0]=()=>{const tx=pick([[TEXT1,R1],[TEXT2,R2],[TEXT3,R3]]);return [
+  ...genEnHe(sample(ALLW,40),5),...genHeEn(sample(ALLW,40),3),...sample([...S12,...S22,...S34,...S54,...S62],4),
+  spellMC(),spellFill(),spellDict(),spellDict(),spellSent(),spellSent(),
+  ...sample(tx[1],7).map(q=>({...q,text:tx[0]}))];};
+FINAL.levels[1]=()=>shuffle([...genEnHe(ALLW.slice(26),10),...genHeEn(ALLW.slice(26),5),...sample([...S34,...S54,...S62],10)]);
+FINAL.levels[2]=()=>shuffle(SPELL_WORDS).map(spellDict);
+const FIN_NAMES=["מבחן מסכם","מבחן מילים – החומר החדש","הכתבה – כל 30 המילים"];
+
+/* ================= הסברים ================= */
+const SEC=(t,b)=>`<div class="ex-sec"><h3>${t}</h3>${b}</div>`;
+const KEY=h=>`<div class="key">⭐ ${h}</div>`;
+function wordList(list){return `<div class="wordlist">${list.map(([e,h])=>{const s=e.includes("*"),E=clean(e);return `<div><span class="w ${s?"star":""}">${esc(E)}${s?" ✍️":""}</span><span>${esc(h)}</span>${spk(E)}</div>`;}).join("")}</div>`;}
+const STAR_NOTE=`<p style="font-size:15px;color:var(--muted)">✍️ = מילה מודגשת – צריך לדעת גם <b>לכתוב</b> אותה.</p>`;
+const EXPLAIN={
+ w12:()=>SEC("המילים – עמ' 12 ו-20",STAR_NOTE+wordList(W12))+SEC("מילים שקל להתבלבל ביניהן",`<table class="rt"><tr><th>מילה</th><th>שימו לב</th></tr>
+   <tr><td class="e">afraid of</td><td>תמיד עם <b>of</b>: afraid of dogs</td></tr><tr><td class="e">glad / happy</td><td>שתיהן \"שמח\": I'm glad you came.</td></tr>
+   <tr><td class="e">famous / popular</td><td>famous = הרבה <b>מכירים</b>. popular = הרבה <b>אוהבים</b>.</td></tr><tr><td class="e">leave ↔ return</td><td>הפכים: לצאת ↔ לחזור</td></tr>
+   <tr><td class="e">about</td><td>בערך (about 100) או \"על\" (a movie about Japan)</td></tr><tr><td class="e">still</td><td>עדיין: You're still in bed!</td></tr>
+   <tr><td class="e">saw</td><td>העבר של see: I saw a monkey yesterday.</td></tr><tr><td class="e">thousand / million</td><td>1,000 / 1,000,000 · thousands of = אלפי</td></tr></table>`),
+ w22:()=>SEC("שמות התואר – עמ' 22",STAR_NOTE+wordList(W22))+SEC("זוגות של הפכים",`<table class="rt"><tr><th>מילה</th><th>הפך</th></tr>
+   ${[["clean","dirty"],["happy","sad"],["fat","thin"],["quiet","noisy"],["quick","slow"],["strong","weak"],["big","small"],["interesting","boring"]].map(([a,b])=>`<tr><td class="e">${a}</td><td class="e">${b}</td></tr>`).join("")}</table>
+   ${KEY("שם תואר בא <b>לפני</b> שם העצם (הפוך מעברית): a <b>quiet</b> room = חדר <b>שקט</b>.")}`),
+ w34:()=>SEC("המילים – עמ' 34 (Made in Japan)",STAR_NOTE+wordList(W34))+SEC("מילים עם כמה משמעויות",`<table class="rt"><tr><th>מילה</th><th>דוגמאות</th></tr>
+   <tr><td class="e">so</td><td>It was raining, <b>so</b> we stayed home. (לכן) · It's <b>so</b> tasty! (כל כך)</td></tr>
+   <tr><td class="e">to mean</td><td>What does this word <b>mean</b>? (מה פירוש) · I didn't <b>mean</b> it. (לא התכוונתי)</td></tr>
+   <tr><td class="e">could</td><td>העבר של can: When I was 5, I <b>could</b> swim. · <b>Could</b> you help me? (בקשה מנומסת)</td></tr>
+   <tr><td class="e">instead / instead of</td><td>Juice <b>instead of</b> tea. · I stayed home <b>instead</b>.</td></tr>
+   <tr><td class="e">against</td><td>We played <b>against</b> Haifa. · I'm <b>against</b> the idea. (נגד)</td></tr></table>`),
+ w54:()=>SEC("המילים – עמ' 54 (Kids at Work)",STAR_NOTE+wordList(W54))+SEC("שימו לב",`<table class="rt"><tr><th>מילה</th><th>דוגמה</th></tr>
+   <tr><td class="e">to pick up</td><td>Mom <b>picks</b> me <b>up</b> from school. (אוספת) · <b>Pick up</b> your bag. (הרם) – המילה הנוספת יכולה לבוא באמצע!</td></tr>
+   <tr><td class="e">most</td><td><b>Most</b> kids like pizza. (רוב) · the <b>most</b> beautiful (הכי)</td></tr>
+   <tr><td class="e">while</td><td>I listen to music <b>while</b> I study. (בזמן ש) – שני דברים בו זמנית</td></tr>
+   <tr><td class="e">except for</td><td>Everyone came <b>except for</b> Dan. (חוץ מ)</td></tr>
+   <tr><td class="e">to grow up</td><td>When I <b>grow up</b>, I want to be a pilot. (כשאגדל)</td></tr>
+   <tr><td class="e">reading (n) / a walk (n)</td><td>(n) = noun, שם עצם: I love <b>reading</b>. Let's go for <b>a walk</b>.</td></tr></table>`),
+ w62:()=>SEC("המילים – עמ' 62 (A Model Builder)",STAR_NOTE+wordList(W62))+SEC("שימו לב",`<table class="rt"><tr><th>מילה</th><th>דוגמה</th></tr>
+   <tr><td class="e">as ... as</td><td>Dan is <b>as</b> tall <b>as</b> his dad. = דן גבוה <b>כמו</b> אבא שלו. שם התואר באמצע!</td></tr>
+   <tr><td class="e">during</td><td><b>during</b> the movie = במהלך הסרט (אחריה שם עצם)</td></tr>
+   <tr><td class="e">each</td><td><b>Each</b> student has a book. = לכל תלמיד יש ספר (כל אחד בנפרד)</td></tr>
+   <tr><td class="e">spare time</td><td>In my <b>spare time</b> I build models. = בזמני הפנוי</td></tr>
+   <tr><td class="e">very much</td><td>I love it <b>very much</b>. – בסוף המשפט</td></tr></table>`),
+ spell:()=>SEC("30 המילים שצריך לדעת לכתוב",`<table class="rt"><tr><th>מילה</th><th>פירוש</th><th>טריק לאיות</th></tr>${SPELL_WORDS.map(w=>`<tr><td class="e">${w} ${spk(w)}</td><td>${SPELL_HE[w]}</td><td>${TIP[w]}</td></tr>`).join("")}</table>`)+
+  SEC("כללי איות שחוזרים",`${KEY("<b>e שקטה בסוף</b> מאריכה את התנועה: hug ← hug<b>e</b>, lon ← alon<b>e</b>, siz<b>e</b>, whil<b>e</b>, leav<b>e</b>.")}
+   ${KEY("<b>ea</b> נשמע לרוב \"אִי\": t<b>ea</b>m, cl<b>ea</b>n, r<b>ea</b>son, l<b>ea</b>ve, <b>ea</b>ch. (חריג: inst<b>ea</b>d = \"אֶ\").")}
+   ${KEY("<b>oa</b> = \"אוֹ\": s<b>oa</b>p, b<b>oa</b>t. <b>ou</b> = \"אַאוּ\": ab<b>ou</b>t, th<b>ou</b>sand. <b>ai</b> = \"אֵיי\": afr<b>ai</b>d.")}
+   ${KEY("<b>ful</b> בסוף מילה – תמיד עם <b>l אחת</b>: careful, beautiful.")}
+   ${KEY("<b>quiet</b> (שקט) ≠ <b>quite</b> (די). שימו לב לסדר: qu-<b>i-e</b>-t.")}
+   ${KEY("מילים שמורכבות ממילים מוכרות: <b>on+line</b>, <b>re+mind</b>, <b>in+stead</b>, <b>care+ful</b>.")}`)+
+  SEC("איך מתאמנים על איות?",`<ol><li>מסתכלים על המילה ואומרים אותה בקול.</li><li>מכסים אותה וכותבים מהזיכרון.</li><li>בודקים – ומתקנים.</li><li>חוזרים על המילים שטעיתם בהן מחר שוב.</li></ol>
+   <p>בתרגול: <b>קל</b> = בחירת הכתיב הנכון · <b>בינוני</b> = השלמת אותיות חסרות · <b>קשה</b> = הכתבה עם 🔊.</p>`),
+ read:()=>SEC("איך עונים על שאלות הבנת הנקרא",`<ol><li>קוראים את הכותרת – על מה הטקסט?</li><li>קוראים את השאלות <b>לפני</b> הטקסט.</li><li>מחפשים בטקסט את המילים מהשאלה.</li><li>עונים ב<b>משפט שלם</b> באנגלית, עם אות גדולה ונקודה.</li></ol>`)+
+  SEC("סוגי שאלות",`<table class="rt"><tr><th>שאלה</th><th>איך עונים</th></tr>
+   <tr><td>TRUE / FALSE + Copy the sentence</td><td>מקיפים, ומעתיקים <b>בדיוק</b> את המשפט שמוכיח – גם כשהתשובה FALSE.</td></tr>
+   <tr><td class="e">Who / What / Where / When</td><td>מי / מה / איפה / מתי – מחפשים בטקסט ועונים במשפט.</td></tr>
+   <tr><td class="e">Why?</td><td>מתחילים ב-<b>Because...</b></td></tr><tr><td class="e">How many / How long</td><td>כמה / כמה זמן – מספר.</td></tr>
+   <tr><td>מילה בהקשר</td><td>קוראים את כל המשפט ומנחשים מההקשר.</td></tr></table>
+   ${KEY("משתמשים במילים מהשאלה בתשובה: <b>Why did Tom win a prize?</b> ← <b>Tom won a prize because...</b>")}`),
+};
+
+/* ================= בדיקת תשובות ================= */
+const norm=s=>String(s).toLowerCase().replace(/[’']/g,"'").replace(/[^a-z' ]/g," ").replace(/\s+/g," ").trim();
+
+/* ================= מסכים ================= */
+let S=null; const app=$("#app");
+function stars(p){return p>=90?3:p>=70?2:p>=50?1:0;}
+function home(){
+  S=null; const prog=loadProg(), m=loadW();
+  let h=`<header class="top"><div><h1>מבחן 2 באנגלית 🇬🇧</h1><p class="sub">כיתה ו' · מחצית א' · אוצר מילים, כתיבה והבנת הנקרא</p></div><div class="chip-date">📅 יום ד' 6.1.2027</div></header>
+  <div class="howto">בכל נושא: <b>📘 הסבר</b> עם כל המילים, ותרגול ב-3 שלבים: <b style="color:var(--easy)">קל</b> ← <b style="color:var(--mid)">בינוני</b> ← <b style="color:var(--hard)">קשה</b>. בנוסף – <b>30 המילים המודגשות</b> לתרגול כתיבה, ומבחנים מסכמים בסוף.</div>`;
+  let g="";
+  TOPICS.forEach((t,ti)=>{
+    if(t.group!==g){ if(g) h+=`</div>`; g=t.group; h+=`<div class="section-title">${g}</div><div class="grid">`; }
+    h+=`<div class="topic"><div class="t-head"><div class="icon">${t.icon}</div><div><h3>${t.title}</h3><p>${t.desc}</p></div></div>
+     <button class="exbtn" onclick="explain(${ti})">📘 הסבר ומילים</button><div class="levels">`;
+    [0,1,2].forEach(l=>{const b=prog[t.id+"_"+l];const st=b==null?"":"★".repeat(stars(b))+"☆".repeat(3-stars(b));
+      h+=`<button class="lvl l${l}" onclick="start(${ti},${l})">${(t.levelNames||LVL)[l]}<span class="stars">${st}</span></button>`;});
+    h+=`</div>`;
+    if(t.words){const n=t.words.length, eh=t.words.filter(w=>m["eh:"+clean(w[0])]).length, he=t.words.filter(w=>m["he:"+clean(w[0])]).length;
+      h+=`<div class="wstat"><div class="wbar"><div style="width:${Math.round(eh/n*100)}%"></div></div>✅ יודע: ${eh}/${n} (אנגלית ← עברית) · ${he}/${n} (עברית ← אנגלית)</div>
+       <div class="allrow"><button class="allbtn" onclick="start(${ti},3)">כל המילים: אנגלית ← עברית</button><button class="allbtn" onclick="start(${ti},4)">עברית ← אנגלית</button></div>`;}
+    if(t.spell){const sp=SPELL_WORDS.filter(w=>m["sp:"+w]).length;
+      h+=`<div class="wstat"><div class="wbar"><div style="width:${Math.round(sp/30*100)}%"></div></div>✍️ כתב נכון: ${sp}/30 מילים</div>
+       <div class="allrow"><button class="allbtn" onclick="start(${ti},3)">🎧 הכתבה של כל 30 המילים</button></div>`;}
+    h+=`</div>`;
+  });
+  h+=`</div><div class="section-title">🎯 מבחנים</div>`;
+  FIN_NAMES.forEach((n,i)=>{const b=prog["final_"+i]; h+=`<button class="bigbtn" onclick="start(-1,${i})">🎯 ${n}${i===0?" – כמו במבחן: מילים, כתיבה והבנת הנקרא":""}${b!=null?`<br><span style="font-size:15px">שיא: ${b}%</span>`:""}</button>`;});
+  h+=`<div class="resetall"><button class="linkbtn" onclick="if(confirm('לאפס את כל ההתקדמות?')){saveProg({});try{localStorage.removeItem(WK)}catch(e){};home();}">איפוס התקדמות</button></div>`;
+  app.innerHTML=h; scrollTo(0,0);
+}
+function explain(ti){
+  const t=TOPICS[ti]; S=null;
+  app.innerHTML=`<div class="qbar"><button class="back" onclick="home()">→ חזרה</button><div class="qtitle">📘 הסבר</div></div>
+  <div class="ex-head"><h2>${t.icon} ${t.title}</h2></div>${EXPLAIN[t.id]()}
+  <div class="ex-start">${[0,1,2].map(l=>`<button class="lvl l${l}" onclick="start(${ti},${l})">לתרגול – ${(t.levelNames||LVL)[l]}</button>`).join("")}</div>`;
+  scrollTo(0,0);
+}
+function explainModal(){
+  if(!S||S.ti<0) return; const t=S.topic; const m=document.createElement("div"); m.className="modal";
+  m.innerHTML=`<div class="inner"><div class="ex-head"><h2>📘 ${t.title}</h2><button class="btn" id="mclose">חזרה לתרגול ✕</button></div>${EXPLAIN[t.id]()}</div>`;
+  m.onclick=e=>{if(e.target===m)m.remove();}; document.body.appendChild(m); $("#mclose",m).onclick=()=>m.remove();
+}
+function start(ti,l){ const t=ti<0?FINAL:TOPICS[ti]; S={ti,l,topic:t,qs:t.levels[l](),i:0,score:0,mistakes:[]}; S.max=S.qs.length; showQ(); }
+function lvlName(){ if(S.ti<0) return FIN_NAMES[S.l]; if(S.topic.spell&&S.l===3) return "הכתבה – 30 מילים"; return S.topic.levelNames&&S.l<3?S.topic.levelNames[S.l]:LVL[S.l]; }
+function head(){
+  const t=S.topic,pct=Math.round(S.i/S.qs.length*100);
+  return `<div class="qbar"><button class="back" onclick="home()">→ חזרה</button><div class="qtitle">${t.icon} ${t.title}<span class="badge ${S.l<3&&S.ti>=0?"l"+S.l:""}">${lvlName()}</span></div>${S.ti>=0?`<button class="back" onclick="explainModal()">📘 הסבר</button>`:""}</div>
+  <div class="progress"><div style="width:${pct}%"></div></div>`;
+}
+function textHTML(T){
+  let h=`<h4>${T.title} ${spk(T.paras.filter(Array.isArray).flat().join(" ").replace(/\([^)]*\)/g,""))}</h4>`;
+  T.paras.forEach(p=>{ if(p.sec){h+=`<div class="sec">${p.sec}</div>`;return;} h+=`<p>`+p.map(s=>`<span class="s" data-s="${esc(s)}">${esc(s)}</span>`).join(" ")+`</p>`; });
+  return `<details class="rtg" open><summary>📄 הטקסט (לחצו להסתרה/הצגה)</summary><div class="reading" id="reading">${h}</div></details>`;
+}
+function showQ(){
+  const q=S.qs[S.i];
+  let h=head()+`<div class="card">`+(q.text?textHTML(q.text):"")+`<div class="qnum">שאלה ${S.i+1} מתוך ${S.qs.length}</div>`;
+  if(q.t==="mc"){ const o=shuffle(q.o); h+=`<div class="qtext">${q.q}</div><div class="opts">${o.map(x=>`<button class="opt ${q.enOpts?"en-opt":""}" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`; }
+  if(q.t==="type"){ h+=`<div class="qtext">${q.q}</div>`+(q.mask?`<div class="mask">${q.mask}</div>`:"")+(q.dict?`<button class="bigspeak" onclick="speak('${q.dict}')">🔊 השמע את המילה</button>`:"")+
+     `<input class="ans" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type here..."><div class="row"><button class="btn" id="chk">בדיקה</button></div>`; }
+  if(q.t==="open"){ h+=`<div class="qtext">${en(esc(q.q))}</div><div class="hint">ענו במשפט שלם באנגלית. מותר להעתיק מהטקסט.</div><textarea class="ans" id="inp" spellcheck="false" placeholder="Write a full sentence..."></textarea><div class="row"><button class="btn" id="chk">בדיקה</button></div>`; }
+  if(q.t==="tfpick"){ h+=`<div class="qtext">${en(esc(q.s))}</div><div class="step">א. TRUE או FALSE?</div><div class="tf"><button class="opt" data-v="true">TRUE</button><button class="opt" data-v="false">FALSE</button></div><div id="step2"></div>`; }
+  h+=`<div id="fb"></div></div>`; app.innerHTML=h; scrollTo(0,0); wire(q);
+  if(q.dict) setTimeout(()=>speak(q.dict),350);
+}
+function wire(q){
+  if(q.t==="mc") document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const ok=b.dataset.v===q.o[0]; if(q.mkey) markWord(q.mkey,ok); if(q.skey&&!ok) markWord("sp:"+q.skey,false);
+    document.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(x.dataset.v===q.o[0])x.classList.add("ok");}); if(!ok)b.classList.add("bad");
+    finish(ok?1:0,ok?"נכון! ✔️":"לא נכון. התשובה הנכונה מסומנת בירוק.",q.ex,q.ans||strip(q.q)+" ← "+q.o[0]);});
+  if(q.t==="type"){ const inp=$("#inp"); inp.focus(); const go=()=>{ const v=inp.value; if(!v.trim()) return; inp.disabled=true; $("#chk").disabled=true;
+      const ok=q.a.some(a=>norm(a)===norm(v)); if(q.skey) markWord("sp:"+q.skey,ok);
+      finish(ok?1:0,ok?"נכון! ✔️":`לא בדיוק. כותבים: <b class="en">${esc(q.a[0])}</b>${q.skey?" "+spk(q.a[0]):""}`,q.ex,q.ans,ok?"":`<div class="model">כתבת: <span class="en" style="text-decoration:line-through">${esc(v)}</span></div>`); };
+    $("#chk").onclick=go; inp.onkeydown=e=>{if(e.key==="Enter")go();}; }
+  if(q.t==="open") $("#chk").onclick=()=>{ const v=$("#inp").value.trim(); if(!v) return; $("#inp").disabled=true; $("#chk").disabled=true; const low=v.toLowerCase();
+    const got=q.keys.filter(k=>k.split("|").some(a=>low.includes(a))).length; const sc=got===q.keys.length?1:got?0.5:0;
+    const tips=[]; if(v.split(/\s+/).length<3) tips.push("ענו במשפט שלם, לא רק במילה."); if(!/^[A-Z]/.test(v)) tips.push("משפט מתחיל באות גדולה."); if(!/[.!?]$/.test(v)) tips.push("משפט מסתיים בנקודה.");
+    finish(sc,sc===1?"התשובה נכונה ✔️":sc?"חלק מהמידע חסר.":"התשובה לא מתאימה לטקסט.",null,q.q+" ← "+q.model,`${tips.length?`<ul>${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}<div class="model">תשובה לדוגמה: ${en("<b>"+esc(q.model)+"</b>")}</div>`,sc===1&&!tips.length?"ok":sc?"warn":"bad"); };
+  if(q.t==="tfpick"){ let s1=0;
+    document.querySelectorAll(".tf .opt").forEach(b=>b.onclick=()=>{
+      const ok=(b.dataset.v==="true")===q.a; s1=ok?.5:0;
+      document.querySelectorAll(".tf .opt").forEach(x=>{x.disabled=true;if((x.dataset.v==="true")===q.a)x.classList.add("ok");}); if(!ok)b.classList.add("bad");
+      $("#step2").innerHTML=`<div class="fb ${ok?"ok":"bad"}">${ok?"נכון!":"לא נכון – התשובה היא "+(q.a?"TRUE":"FALSE")+"."}</div><div class="step">ב. ${en("Copy the sentence that shows this")} – לחצו על המשפט בטקסט 👆</div>`;
+      const rd=$("#reading"); rd.closest("details").open=true; rd.classList.add("picking"); rd.scrollIntoView({behavior:"smooth",block:"start"});
+      rd.querySelectorAll(".s").forEach(sp=>sp.onclick=()=>{ rd.classList.remove("picking"); rd.querySelectorAll(".s").forEach(x=>x.onclick=null);
+        const ok2=q.pick.includes(sp.dataset.s); if(!ok2) sp.classList.add("bad"); rd.querySelectorAll(".s").forEach(x=>{if(q.pick.includes(x.dataset.s))x.classList.add("ok");});
+        const sc=s1+(ok2?.5:0);
+        finish(sc,sc===1?"מצוין! ✔️":ok2?"המשפט נכון 👍":"המשפט הנכון מסומן בירוק.",null,`${q.s} → ${q.a?"TRUE":"FALSE"}: "${q.pick[0]}"`,`<div class="model">בתשובה כותבים: ${en(`<b>${q.a?"TRUE":"FALSE"}</b> – "${esc(q.pick[0])}"`)}</div>`,sc===1?"ok":sc?"warn":"bad"); }); }); }
+}
+function strip(s){return String(s).replace(/<button[\s\S]*?<\/button>/g,"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();}
+function finish(pts,msg,ex,review,extra="",cls){
+  S.score+=pts; if(pts<1&&review) S.mistakes.push(review);
+  const last=S.i===S.qs.length-1;
+  $("#fb").innerHTML=`<div class="fb ${cls||(pts>=1?"ok":"bad")}"><b>${msg}</b>${ex?`<div class="model">${ex.startsWith("💡")?ex:"💡 "+ex}</div>`:""}${extra}</div>
+  <div class="row"><button class="btn" id="next">${last?"לסיכום 🏁":"הבא ←"}</button></div>`;
+  const nx=$("#next"); nx.onclick=next; setTimeout(()=>nx.focus({preventScroll:true}),50); $("#fb").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function next(){S.i++; if(S.i<S.qs.length) showQ(); else summary();}
+function summary(){
+  const pct=Math.round(S.score/S.max*100),st=stars(pct); const prog=loadProg(),key=S.topic.id+"_"+S.l;
+  if(prog[key]==null||pct>prog[key]){prog[key]=pct;saveProg(prog);}
+  const msg=pct>=90?"מעולה! אתה מוכן! 🏆":pct>=70?"יפה מאוד! עוד קצת תרגול ⭐":pct>=50?"התחלה טובה – נסה שוב 💪":"כדאי לחזור על ההסבר ולנסות שוב 📘";
+  const nextL=S.ti>=0&&S.l<2&&pct>=70?`<button class="btn" onclick="start(${S.ti},${S.l+1})">ל${S.topic.levelNames?S.topic.levelNames[S.l+1]:"שלב ה"+LVL[S.l+1]} ←</button>`:"";
+  app.innerHTML=`<div class="qbar"><button class="back" onclick="home()">→ חזרה</button><div class="qtitle">${S.topic.icon} ${S.topic.title}<span class="badge">${lvlName()}</span></div></div>
+  <div class="card sum"><div class="bigstars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="score">${pct}%</div><div style="font-size:20px;font-weight:700">${msg}</div>
+  <div class="row" style="justify-content:center;margin-top:18px">${nextL}<button class="btn ghost" onclick="start(${S.ti},${S.l})">שוב 🔁</button><button class="btn ghost" onclick="home()">לכל הנושאים</button></div>
+  ${S.mistakes.length?`<div class="mist"><h4>כדאי לחזור על:</h4><ul>${S.mistakes.map(m=>`<li><bdi>${esc(m)}</bdi></li>`).join("")}</ul></div>`:""}</div>`;
+  scrollTo(0,0);
+}
+home();
+</script>
+</body>
+</html>
