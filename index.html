@@ -31,7 +31,21 @@ h1{font-size:28px;margin:0;font-weight:800}
 .topic .icon{font-size:26px;width:46px;height:46px;display:grid;place-items:center;background:var(--brand-soft);border-radius:12px;flex:none}
 .topic h3{margin:0;font-size:19px;line-height:1.25}
 .topic p{margin:0;color:var(--muted);font-size:14.5px}
-.levels{display:flex;gap:8px;margin-top:auto}
+.levels{display:flex;gap:8px;margin-top:auto;flex-wrap:wrap}
+.levels.book .lvl{flex:1 1 30%;background:#1f6f8b;font-size:14px}
+.bookbar{background:#fff7d6;border:2px dashed #e0b84a;border-radius:12px;padding:10px 14px;margin-bottom:14px;font-weight:700}
+.cols{width:100%;border-collapse:collapse;margin:6px 0}
+.cols th,.cols td{border:1px solid var(--line);padding:8px;text-align:center}
+.cols td.e{direction:ltr;text-align:left}
+.cols th{background:var(--brand-soft);direction:ltr}
+.cols input{width:22px;height:22px;accent-color:var(--brand)}
+.cols td.ok{background:var(--ok-soft)}.cols td.bad{background:var(--bad-soft)}
+.olist{display:grid;gap:8px}
+.oitem{border:2px solid #c9d6ee;background:#f4f7fd;border-radius:12px;padding:10px 14px;font:inherit;font-size:17px;cursor:pointer;text-align:left;direction:ltr}
+.oitem.used{display:none}
+.ozone{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:grid;gap:8px;margin-bottom:10px;background:#fff}
+.ozone .oitem{background:#fff}.ozone .oitem.ok{border-color:var(--ok);background:var(--ok-soft)}.ozone .oitem.bad{border-color:var(--bad);background:var(--bad-soft)}
+.ozone .n{display:inline-block;background:var(--brand);color:#fff;border-radius:999px;width:24px;height:24px;text-align:center;font-size:14px;line-height:24px;margin-right:8px}
 .lvl{flex:1;border:0;border-radius:12px;padding:9px 4px 7px;font:inherit;font-size:15px;font-weight:700;color:#fff;cursor:pointer;display:flex;flex-direction:column;align-items:center}
 .lvl.l0{background:var(--easy)} .lvl.l1{background:var(--mid)} .lvl.l2{background:var(--hard)}
 .lvl .stars{font-size:12px;letter-spacing:1px;min-height:16px}
@@ -47,7 +61,7 @@ h1{font-size:28px;margin:0;font-weight:800}
 .qbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
 .back{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
 .qtitle{font-weight:700;font-size:17px;flex:1}
-.badge{border-radius:999px;padding:3px 10px;color:#fff;font-size:13px;font-weight:700;margin-inline-start:6px;background:var(--all)}
+.badge{white-space:nowrap;display:inline-block;border-radius:999px;padding:3px 10px;color:#fff;font-size:13px;font-weight:700;margin-inline-start:6px;background:var(--all)}
 .badge.l0{background:var(--easy)} .badge.l1{background:var(--mid)} .badge.l2{background:var(--hard)}
 .progress{height:10px;background:#dde3d6;border-radius:999px;overflow:hidden;margin-bottom:16px}
 .progress>div{height:100%;background:var(--brand);transition:width .3s}
@@ -338,6 +352,135 @@ const R3=[
  {t:"mc",q:`מה פירוש המילה ${en("<b>Most</b>")} במשפט ${en("Most kids get pocket money.")}?`,o:["רוב","כל","מעט","אף אחד"]},
 ];
 
+/* ================= תרגול מהחוברת – טקסטים מקוריים בסגנון החוברת האפורה ================= */
+const mcB=(q,o,ex)=>({t:"mc",q:en(esc(q)),o,enOpts:true,ex,ans:q+" → "+o[0]});
+const tfB=(st,a,pickS)=>({t:"tfpick",s:st,a,pick:Array.isArray(pickS)?pickS:[pickS]});
+const opB=(q,keys,model)=>({t:"open",q,keys,model,need:/two/i.test(q)?Math.min(2,keys.length):keys.length});
+const perB=(q,need)=>({t:"personal",q,need});
+const vocB=(w,sent,o)=>({t:"mc",q:`מה פירוש ${en("<b>"+esc(w)+"</b>")} במשפט ${en(esc(sent))}?`,o});
+const BOOK=[
+ {text:{title:"AMAZING WHALES",paras:[{sec:"A  Big and Strong"},
+   ["Humpback whales are huge sea animals.","An adult humpback whale is about as long as a bus!","Every year, they swim thousands of kilometers.","In the summer, they stay in cold water and eat a lot of small fish.","In the winter, they swim to warm water, and they eat almost nothing."],
+   {sec:"B  Singers of the Sea"},
+   ["Humpback whales are famous for their songs.","The songs are long and beautiful.","Sometimes a whale sings for several hours!","Scientists still don't know the reason for all the songs."],
+   {sec:"C  Clever Hunters"},
+   ["Humpback whales are very clever.","Sometimes a group of whales swims around the fish in a circle.","They make lots of bubbles (בועות) in the water.","The fish are afraid of the bubbles, so they stay in the middle.","Then the whales swim up and eat them!"]]},
+  qs:[
+  mcB("How long is an adult humpback whale?",["about as long as a bus","about as long as a car","about as long as a pencil","about as long as a city"]),
+  tfB("Humpback whales eat a lot in the winter.",false,"In the winter, they swim to warm water, and they eat almost nothing."),
+  mcB("Where do humpback whales stay in the summer?",["in cold water","in warm water","in rivers","on the beach"]),
+  tfB("Humpback whales sometimes sing for several hours.",true,"Sometimes a whale sings for several hours!"),
+  opB("Do scientists know why whales sing?",["no|don't|do not|still"],"No, they don't. Scientists still don't know the reason for all the songs."),
+  {t:"order",q:"סדרו לפי הסדר: איך הלווייתנים צדים דגים? (חלק C)",items:["A group of whales swims around the fish in a circle.","They make lots of bubbles in the water.","The fish are afraid and stay in the middle.","The whales swim up and eat the fish."]},
+  opB("Why do the fish stay in the middle?",["afraid|scared|bubble"],"Because they are afraid of the bubbles."),
+  vocB("famous","Humpback whales are famous for their songs.",["מפורסמים","גדולים","שקטים","מפחדים"]),
+  vocB("still","Scientists still don't know the reason.",["עדיין","שקט","אף פעם","גם"]),
+  perB("Do you want to see a humpback whale? Why?",true),
+ ]},
+ {text:{title:"Fun Facts About Finland",paras:[{sec:"A  The Land of Saunas"},
+   ["Finland is a small country in the north of Europe.","About five and a half million people live there.","Finland is famous for its saunas (סאונות).","There are about three million saunas in the country!","Most families go to the sauna every week."],
+   {sec:"B  Summer and Winter"},
+   ["In the north of Finland, the winter is long and very cold.","In some places, the sun doesn't come up for several weeks.","But in the summer, the sun is in the sky almost all the time – even at midnight!","People call it \"the Midnight Sun\"."],
+   {sec:"C  Starting School"},
+   ["Children in Finland start school when they are seven years old.","Before that, they play and learn in kindergarten.","Many people think the schools in Finland are some of the best in the world."]]},
+  qs:[
+  mcB("Where is Finland?",["in the north of Europe","in the south of Asia","in America","near Israel"]),
+  mcB("How many saunas are there in Finland?",["about three million","about three thousand","about five and a half million","about seven"]),
+  tfB("Most families in Finland go to the sauna every week.",true,"Most families go to the sauna every week."),
+  tfB("The winter in the north of Finland is short and warm.",false,"In the north of Finland, the winter is long and very cold."),
+  opB("What is \"the Midnight Sun\"?",["sun|midnight|summer"],"In the summer, the sun is in the sky almost all the time – even at midnight."),
+  mcB("How old are children in Finland when they start school?",["seven","five","six","ten"]),
+  opB("What do children in Finland do before they start school? Write two things.",["play","learn","kindergarten"],"They play and learn in kindergarten."),
+  {t:"cols",q:"באיזה חלק של הטקסט (A, B או C) מופיע המידע?",cols:["A","B","C"],rows:[["How many people live in Finland",0],["When kids start school",2],["The sun at midnight",1],["Saunas",0]]},
+  vocB("most","Most families go to the sauna every week.",["רוב","כל","מעט","אף אחת"]),
+  perB("Do you want to visit Finland in the winter? Why?",true),
+ ]},
+ {text:{title:"NEW at Mario's Pizza: The Pizza Party Package!",paras:[
+   ["Are you planning a birthday party?","Let us make it perfect!"],
+   ["The Pizza Party Package gives you:","* 5 big pizzas – you can pick the toppings (תוספות)","* 20 cups of juice or lemonade","* a pizza-making game for the kids","* 30 balloons"],
+   ["The package does not include a birthday cake."],
+   ["The Pizza Party Package costs only 250 shekels for 15 kids."],
+   ["You can order it online at our website, or call us at 099-1234567.","We are open every day from 12:00 to 23:00, except for Saturday."]]},
+  qs:[
+  mcB("How much does the Pizza Party Package cost?",["250 shekels","25 shekels","150 shekels","500 shekels"]),
+  mcB("How many kids is the package for?",["15","5","20","30"]),
+  tfB("The package includes a birthday cake.",false,"The package does not include a birthday cake."),
+  tfB("You can pick the toppings for the pizzas.",true,"* 5 big pizzas – you can pick the toppings (תוספות)"),
+  opB("Write two ways to order the package.",["online|website","call|phone"],"You can order it online at the website, or call."),
+  tfB("Mario's Pizza is open on Saturday.",false,"We are open every day from 12:00 to 23:00, except for Saturday."),
+  {t:"cols",q:"מה מקבלים בחבילה? סמנו YES או NO:",cols:["YES","NO"],rows:[["pizzas",0],["a birthday cake",1],["balloons",0],["juice",0],["a clown",1]]},
+  vocB("except for","We are open every day except for Saturday.",["חוץ מ...","רק","גם","במקום"]),
+  perB("Do you want a pizza party for your birthday? Why?",true),
+ ]},
+ {text:{title:"Kenji's Blog – Welcome to Tokyo!",paras:[
+   ["Hi! I'm Kenji, and I'm 12 years old.","I live in Tokyo, the capital city of Japan.","Tokyo is huge – more than thirteen million people live here!"],
+   ["My favorite place is Shibuya.","It has one of the most famous street crossings in the world.","Thousands of people cross the street at the same time.","It's busy and noisy, but I love it."],
+   ["On Sundays, my family goes to a sushi train restaurant.","The food goes around on a little train, and you pick the plates you want.","I always pick salmon sushi. It's so tasty!"],
+   ["Baseball is very popular in Japan.","I'm on my school's baseball team.","We practice every Tuesday after school."],
+   ["Tokyo is a great city to visit. Come and see!"]]},
+  qs:[
+  mcB("Where does Kenji live?",["in Tokyo","in Shibuya village","in Finland","in America"]),
+  tfB("More than thirteen million people live in Tokyo.",true,"Tokyo is huge – more than thirteen million people live here!"),
+  tfB("Shibuya is a quiet place.",false,"It's busy and noisy, but I love it."),
+  mcB("What happens at the Shibuya crossing?",["Thousands of people cross the street at the same time.","Trains go around a restaurant.","Kids play baseball.","People eat sushi."]),
+  opB("How does the food come to you at the sushi train restaurant?",["train|goes around"],"The food goes around on a little train, and you pick the plates you want."),
+  mcB("What does Kenji always pick?",["salmon sushi","pizza","rice","ice cream"]),
+  {t:"cols",q:"Where can Kenji...? סמנו את המקום הנכון:",cols:["Shibuya","the restaurant","school"],rows:[["eat tasty sushi",1],["practice baseball",2],["see thousands of people",0],["pick plates from a train",1]]},
+  opB("When does Kenji's team practice?",["tuesday"],"They practice every Tuesday after school."),
+  vocB("huge","Tokyo is huge.",["ענקית","שקטה","יפה","קטנה"]),
+  perB("Would you like to visit Tokyo? Why or why not?",true),
+ ]},
+ {text:{title:"Green Hills School News: Class 6A Builds Robots!",paras:[
+   ["Last month, two students from Class 6A, Noa Peretz and Yoav Mizrahi, started a new robotics club (חוג רובוטיקה)."],
+   ["\"We love building things,\" says Noa.","\"There wasn't a robotics club at our school, so we decided to start one.\""],
+   ["Each group in the club builds a robot from small pieces.","Then they write a computer program, so the robot can move.","\"It's hard work,\" says Yoav.","\"Sometimes the robot doesn't move at all! But we always have fun.\""],
+   ["The club meets every Sunday and Thursday during the long break.","Twelve kids from grades 5 and 6 are already in the club."],
+   ["Next month, the club will join its first competition in Haifa.","Good luck, robot builders!"]]},
+  qs:[
+  mcB("Who started the robotics club?",["Noa and Yoav","the teacher","Kenji","the principal"]),
+  mcB("When did they start the club?",["last month","last year","yesterday","next month"]),
+  opB("Why did Noa and Yoav start the club? Write two reasons.",["love|building","wasn't|was not|no robotics|no club"],"Because they love building things, and there wasn't a robotics club at their school."),
+  {t:"order",q:"סדרו לפי הסדר: מה עושים בחוג?",items:["Each group builds a robot from small pieces.","They write a computer program.","The robot can move."]},
+  tfB("Yoav thinks building robots is easy.",false,"\"It's hard work,\" says Yoav."),
+  mcB("When does the club meet?",["every Sunday and Thursday during the long break","every day after school","only on Fridays","once a month"]),
+  tfB("Kids from grade 4 are in the club.",false,"Twelve kids from grades 5 and 6 are already in the club."),
+  opB("What will the club do next month?",["competition|haifa"],"The club will join its first competition in Haifa."),
+  vocB("each","Each group builds a robot.",["כל אחת","אף אחת","רק אחת","שתיים"]),
+  perB("Do you want to join a robotics club? Why?",true),
+ ]},
+ {text:{title:"Summer Jobs for Kids",paras:[{sec:"A  Dog Walker"},
+   ["My name is Ruth.","I work long hours, and my dog Max is alone all day.","I need someone to take him for a walk every afternoon at 16:00.","Max is big but very friendly.","Call me at 099-5551234."],
+   {sec:"B  Plant Helper"},
+   ["Hi, I'm Mr. Levi.","My family is going on a trip for two weeks in August.","I need someone to water the plants in my garden while we are away.","You also need to collect the letters from the mailbox (תיבת דואר).","Send me a message at 099-5555678."],
+   {sec:"C  Bike Cleaner"},
+   ["Do you like bikes?","I have a bike shop, and all sorts of dirty bikes come in every day.","I need someone to clean them with soap and water every Friday morning.","You can't do this job alone – you work with my son, Tom.","Come to the shop at 7 Rose Street."]]},
+  qs:[
+  mcB("A – Why does Ruth need a dog walker?",["She works long hours and Max is alone all day.","Max is afraid of other dogs.","She is going on a trip.","She has a bike shop."]),
+  tfB("Max is not friendly.",false,"Max is big but very friendly."),
+  mcB("B – How long is Mr. Levi's trip?",["two weeks","two days","one month","all summer"]),
+  opB("Write two things the plant helper needs to do.",["water|plants","letter|mailbox|collect"],"Water the plants and collect the letters from the mailbox."),
+  tfB("The bike cleaner works alone.",false,"You can't do this job alone – you work with my son, Tom."),
+  mcB("C – When does the bike cleaner work?",["every Friday morning","every afternoon at 16:00","in August","every day"]),
+  {t:"cols",q:"איזו עבודה? A = Dog Walker, B = Plant Helper, C = Bike Cleaner",cols:["A","B","C"],rows:[["You work with soap and water.",2],["You work every afternoon.",0],["The family is on a trip.",1],["You send a message to get the job.",1],["You go to a shop to get the job.",2],["You work with an animal.",0]]},
+  vocB("while","Water the plants while we are away.",["בזמן ש...","אחרי ש...","כי","לכן"]),
+  perB("Which job do you want? Why?",true),
+ ]},
+ {text:{title:"Two Short Texts",paras:[{sec:"A  The Toy Store"},
+   ["Hi, I'm Lily.","I'm in a big toy store in Tel Aviv.","I see cars, dolls and games.","I love the teddy bears.","My brother loves the cars.","It's the best toy store in the city!"],
+   {sec:"B  Sam's Hobby"},
+   ["Sam has a fun hobby.","He builds models of planes.","His big plane has 500 pieces.","His small plane has 100 pieces.","Sam builds his models in his spare time.","He loves his hobby very much."]]},
+  qs:[
+  mcB("A – Where is Lily?",["in a toy store","at school","at a farm","at home"]),
+  mcB("What does Lily love?",["the teddy bears","the cars","the games","the dolls"]),
+  mcB("Who loves the cars?",["Lily's brother","Lily","Lily's sister","Sam"]),
+  tfB("The toy store is in Haifa.",false,"I'm in a big toy store in Tel Aviv."),
+  mcB("B – What is Sam's hobby?",["He builds models of planes.","He flies planes.","He plays with cars.","He reads books."]),
+  mcB("How many pieces does the big plane have?",["500","100","50","1,000"]),
+  tfB("Sam builds his models in his spare time.",true,"Sam builds his models in his spare time."),
+  vocB("pieces","His big plane has 500 pieces.",["חלקים, חתיכות","מטוסים","דגמים","מכוניות"]),
+ ]},
+];
+
 /* ================= נושאים ================= */
 const VOC=(id,icon,title,desc,list,sents)=>({id,group:"א. אוצר מילים – לדעת את הפירוש",icon,title,desc,words:list,
   levels:[()=>genEnHe(list,10),()=>genHeEn(list,10),()=>shuffle([...sample(sents,8),...genEnHe(list,2)])]});
@@ -352,6 +495,8 @@ const TOPICS=[
  {id:"read",group:"ג. הבנת הנקרא",icon:"📖",title:"הבנת הנקרא",desc:"3 טקסטים חדשים ברמת יחידות 1–2",levelNames:["טקסט 1","טקסט 2","טקסט 3"],
   levels:[()=>R1.map(q=>({...q,text:TEXT1})),()=>R2.map(q=>({...q,text:TEXT2})),()=>R3.map(q=>({...q,text:TEXT3}))]},
 ];
+TOPICS.push({id:"book",group:"ג. הבנת הנקרא",icon:"📒",title:"תרגול טקסטים",desc:"7 טקסטים ותרגולים בסגנון החוברת האפורה – הכול באתר",
+  levelNames:BOOK.map((b,i)=>"תרגול "+(i+1)),levels:BOOK.map(b=>()=>b.qs.map(q=>({...q,text:b.text})))});
 TOPICS.forEach(t=>{ if(t.words){ t.levels[3]=()=>genEnHe(t.words,999); t.levels[4]=()=>genHeEn(t.words,999);} });
 TOPICS[5].levels[3]=()=>shuffle(SPELL_WORDS).map(spellDict);
 const LVL=["קל","בינוני","קשה","כל המילים: אנגלית ← עברית","כל המילים: עברית ← אנגלית"];
@@ -406,6 +551,15 @@ const EXPLAIN={
    ${KEY("מילים שמורכבות ממילים מוכרות: <b>on+line</b>, <b>re+mind</b>, <b>in+stead</b>, <b>care+ful</b>.")}`)+
   SEC("איך מתאמנים על איות?",`<ol><li>מסתכלים על המילה ואומרים אותה בקול.</li><li>מכסים אותה וכותבים מהזיכרון.</li><li>בודקים – ומתקנים.</li><li>חוזרים על המילים שטעיתם בהן מחר שוב.</li></ol>
    <p>בתרגול: <b>קל</b> = בחירת הכתיב הנכון · <b>בינוני</b> = השלמת אותיות חסרות · <b>קשה</b> = הכתבה עם 🔊.</p>`),
+ book:()=>SEC("מה יש בתרגול הטקסטים?",`<p>7 טקסטים חדשים, באותם סוגים כמו בחוברת האפורה: כתבה במגזין, מודעה, בלוג, עיתון בית הספר, מודעות דרושים וטקסטים קצרים – עם אותם סוגי שאלות. הטקסט מופיע מעל כל שאלה.</p>
+   ${KEY("בשאלות TRUE/FALSE לוחצים על המשפט בטקסט שמוכיח את התשובה. במבחן צריך <b>להעתיק</b> אותו!")}`)+
+  SEC("סוגי השאלות בחוברת – כמו במבחן",`<table class="rt"><tr><th>שאלה</th><th>מה עושים</th></tr>
+   <tr><td class="e">Circle true or false. Then copy.</td><td>מקיפים, ומעתיקים את המשפט המוכיח – <b>מילה במילה</b>.</td></tr>
+   <tr><td class="e">Tick the correct columns.</td><td>מסמנים ✔ בעמודה הנכונה בכל שורה.</td></tr>
+   <tr><td class="e">Number the pictures / sentences in the correct order.</td><td>ממספרים לפי הסדר בטקסט (1, 2, 3...).</td></tr>
+   <tr><td class="e">Write two things / Write two reasons.</td><td>כותבים <b>שני</b> דברים – לא אחד!</td></tr>
+   <tr><td class="e">Complete the sentences.</td><td>משלימים לפי הטקסט.</td></tr>
+   <tr><td class="e">Do you want to...? Why?</td><td>שאלה אישית: עונים <b>Yes, I do / No, I don't</b> ואז <b>because...</b> – אין תשובה \"נכונה\".</td></tr></table>`),
  read:()=>SEC("איך עונים על שאלות הבנת הנקרא",`<ol><li>קוראים את הכותרת – על מה הטקסט?</li><li>קוראים את השאלות <b>לפני</b> הטקסט.</li><li>מחפשים בטקסט את המילים מהשאלה.</li><li>עונים ב<b>משפט שלם</b> באנגלית, עם אות גדולה ונקודה.</li></ol>`)+
   SEC("סוגי שאלות",`<table class="rt"><tr><th>שאלה</th><th>איך עונים</th></tr>
    <tr><td>TRUE / FALSE + Copy the sentence</td><td>מקיפים, ומעתיקים <b>בדיוק</b> את המשפט שמוכיח – גם כשהתשובה FALSE.</td></tr>
@@ -423,14 +577,14 @@ let S=null; const app=$("#app");
 function stars(p){return p>=90?3:p>=70?2:p>=50?1:0;}
 function home(){
   S=null; const prog=loadProg(), m=loadW();
-  let h=`<header class="top"><div><h1>מבחן 2 באנגלית 🇬🇧</h1><p class="sub">כיתה ו' · מחצית א' · אוצר מילים, כתיבה והבנת הנקרא</p></div><div class="chip-date">📅 יום ד' 6.1.2027</div></header>
+  let h=`<header class="top"><div><h1>מבחן 2 באנגלית – כיתה ו' 🇬🇧</h1><p class="sub">מחצית א' · אוצר מילים, כתיבה והבנת הנקרא</p></div><div class="chip-date">📅 יום ד' 6.1.2027</div></header>
   <div class="howto">בכל נושא: <b>📘 הסבר</b> עם כל המילים, ותרגול ב-3 שלבים: <b style="color:var(--easy)">קל</b> ← <b style="color:var(--mid)">בינוני</b> ← <b style="color:var(--hard)">קשה</b>. בנוסף – <b>30 המילים המודגשות</b> לתרגול כתיבה, ומבחנים מסכמים בסוף.</div>`;
   let g="";
   TOPICS.forEach((t,ti)=>{
     if(t.group!==g){ if(g) h+=`</div>`; g=t.group; h+=`<div class="section-title">${g}</div><div class="grid">`; }
     h+=`<div class="topic"><div class="t-head"><div class="icon">${t.icon}</div><div><h3>${t.title}</h3><p>${t.desc}</p></div></div>
-     <button class="exbtn" onclick="explain(${ti})">📘 הסבר ומילים</button><div class="levels">`;
-    [0,1,2].forEach(l=>{const b=prog[t.id+"_"+l];const st=b==null?"":"★".repeat(stars(b))+"☆".repeat(3-stars(b));
+     <button class="exbtn" onclick="explain(${ti})">📘 הסבר ומילים</button><div class="levels ${t.id==="book"?"book":""}">`;
+    (t.id==="book"?BOOK.map((x,i)=>i):[0,1,2]).forEach(l=>{const b=prog[t.id+"_"+l];const st=b==null?"":"★".repeat(stars(b))+"☆".repeat(3-stars(b));
       h+=`<button class="lvl l${l}" onclick="start(${ti},${l})">${(t.levelNames||LVL)[l]}<span class="stars">${st}</span></button>`;});
     h+=`</div>`;
     if(t.words){const n=t.words.length, eh=t.words.filter(w=>m["eh:"+clean(w[0])]).length, he=t.words.filter(w=>m["he:"+clean(w[0])]).length;
@@ -450,7 +604,7 @@ function explain(ti){
   const t=TOPICS[ti]; S=null;
   app.innerHTML=`<div class="qbar"><button class="back" onclick="home()">→ חזרה</button><div class="qtitle">📘 הסבר</div></div>
   <div class="ex-head"><h2>${t.icon} ${t.title}</h2></div>${EXPLAIN[t.id]()}
-  <div class="ex-start">${[0,1,2].map(l=>`<button class="lvl l${l}" onclick="start(${ti},${l})">לתרגול – ${(t.levelNames||LVL)[l]}</button>`).join("")}</div>`;
+  <div class="ex-start">${(t.id==="book"?BOOK.map((x,i)=>i):[0,1,2]).map(l=>`<button class="lvl l${t.id==="book"?0:l}" onclick="start(${ti},${l})">לתרגול – ${(t.levelNames||LVL)[l]}</button>`).join("")}</div>`;
   scrollTo(0,0);
 }
 function explainModal(){
@@ -459,7 +613,7 @@ function explainModal(){
   m.onclick=e=>{if(e.target===m)m.remove();}; document.body.appendChild(m); $("#mclose",m).onclick=()=>m.remove();
 }
 function start(ti,l){ const t=ti<0?FINAL:TOPICS[ti]; S={ti,l,topic:t,qs:t.levels[l](),i:0,score:0,mistakes:[]}; S.max=S.qs.length; showQ(); }
-function lvlName(){ if(S.ti<0) return FIN_NAMES[S.l]; if(S.topic.spell&&S.l===3) return "הכתבה – 30 מילים"; return S.topic.levelNames&&S.l<3?S.topic.levelNames[S.l]:LVL[S.l]; }
+function lvlName(){ if(S.ti<0) return FIN_NAMES[S.l]; if(S.topic.spell&&S.l===3) return "הכתבה – 30 מילים"; if(S.topic.id==="book") return S.topic.levelNames[S.l]; return S.topic.levelNames&&S.l<3?S.topic.levelNames[S.l]:LVL[S.l]; }
 function head(){
   const t=S.topic,pct=Math.round(S.i/S.qs.length*100);
   return `<div class="qbar"><button class="back" onclick="home()">→ חזרה</button><div class="qtitle">${t.icon} ${t.title}<span class="badge ${S.l<3&&S.ti>=0?"l"+S.l:""}">${lvlName()}</span></div>${S.ti>=0?`<button class="back" onclick="explainModal()">📘 הסבר</button>`:""}</div>
@@ -473,10 +627,14 @@ function textHTML(T){
 function showQ(){
   const q=S.qs[S.i];
   let h=head()+`<div class="card">`+(q.text?textHTML(q.text):"")+`<div class="qnum">שאלה ${S.i+1} מתוך ${S.qs.length}</div>`;
-  if(q.t==="mc"){ const o=shuffle(q.o); h+=`<div class="qtext">${q.q}</div><div class="opts">${o.map(x=>`<button class="opt ${q.enOpts?"en-opt":""}" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`; }
+  if(q.t==="mc"){ const o=q.keep?["TRUE","FALSE"].filter(x=>q.o.includes(x)):shuffle(q.o); h+=`<div class="qtext">${q.q}</div><div class="opts">${o.map(x=>`<button class="opt ${q.enOpts?"en-opt":""}" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`; }
   if(q.t==="type"){ h+=`<div class="qtext">${q.q}</div>`+(q.mask?`<div class="mask">${q.mask}</div>`:"")+(q.dict?`<button class="bigspeak" onclick="speak('${q.dict}')">🔊 השמע את המילה</button>`:"")+
      `<input class="ans" id="inp" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type here..."><div class="row"><button class="btn" id="chk">בדיקה</button></div>`; }
   if(q.t==="open"){ h+=`<div class="qtext">${en(esc(q.q))}</div><div class="hint">ענו במשפט שלם באנגלית. מותר להעתיק מהטקסט.</div><textarea class="ans" id="inp" spellcheck="false" placeholder="Write a full sentence..."></textarea><div class="row"><button class="btn" id="chk">בדיקה</button></div>`; }
+  if(q.page) h=h.replace(`<div class="qnum">`,`<div class="bookbar">📒 פתחו את החוברת האפורה בעמוד ${en(q.page)} – ${en(esc(q.bname))}</div><div class="qnum">`);
+  if(q.t==="cols"){ h+=`<div class="qtext">${q.q}</div><table class="cols"><tr><th></th>${q.cols.map(c=>`<th>${esc(c)}</th>`).join("")}</tr>${q.rows.map((r,i)=>`<tr><td class="e">${esc(r[0])}</td>${q.cols.map((c,j)=>`<td><input type="radio" name="r${i}" value="${j}"></td>`).join("")}</tr>`).join("")}</table><div class="row"><button class="btn" id="chk" disabled>בדיקה</button></div>`; }
+  if(q.t==="order"){ const it=shuffle(q.items.map((x,i)=>i)); h+=`<div class="qtext">${q.q}</div><div class="hint">לחצו על המשפטים לפי הסדר. לחיצה על משפט שנבחר מחזירה אותו.</div><div class="ozone" id="zone"></div><div class="olist" id="bank">${it.map(i=>`<button class="oitem" data-i="${i}">${esc(q.items[i])}</button>`).join("")}</div><div class="row"><button class="btn" id="chk" disabled>בדיקה</button></div>`; }
+  if(q.t==="personal"){ h+=`<div class="qtext">${en(esc(q.q))}</div><div class="hint">שאלה אישית – אין תשובה אחת נכונה. ענו בשני משפטים באנגלית.</div><textarea class="ans" id="inp" spellcheck="false" placeholder="Yes, I do. ... because ..."></textarea><div class="row"><button class="btn" id="chk">בדיקה</button></div>`; }
   if(q.t==="tfpick"){ h+=`<div class="qtext">${en(esc(q.s))}</div><div class="step">א. TRUE או FALSE?</div><div class="tf"><button class="opt" data-v="true">TRUE</button><button class="opt" data-v="false">FALSE</button></div><div id="step2"></div>`; }
   h+=`<div id="fb"></div></div>`; app.innerHTML=h; scrollTo(0,0); wire(q);
   if(q.dict) setTimeout(()=>speak(q.dict),350);
@@ -491,9 +649,25 @@ function wire(q){
       finish(ok?1:0,ok?"נכון! ✔️":`לא בדיוק. כותבים: <b class="en">${esc(q.a[0])}</b>${q.skey?" "+spk(q.a[0]):""}`,q.ex,q.ans,ok?"":`<div class="model">כתבת: <span class="en" style="text-decoration:line-through">${esc(v)}</span></div>`); };
     $("#chk").onclick=go; inp.onkeydown=e=>{if(e.key==="Enter")go();}; }
   if(q.t==="open") $("#chk").onclick=()=>{ const v=$("#inp").value.trim(); if(!v) return; $("#inp").disabled=true; $("#chk").disabled=true; const low=v.toLowerCase();
-    const got=q.keys.filter(k=>k.split("|").some(a=>low.includes(a))).length; const sc=got===q.keys.length?1:got?0.5:0;
+    const got=q.keys.filter(k=>k.split("|").some(a=>low.includes(a))).length; const need=q.need||q.keys.length; const sc=got>=need?1:got?0.5:0;
     const tips=[]; if(v.split(/\s+/).length<3) tips.push("ענו במשפט שלם, לא רק במילה."); if(!/^[A-Z]/.test(v)) tips.push("משפט מתחיל באות גדולה."); if(!/[.!?]$/.test(v)) tips.push("משפט מסתיים בנקודה.");
     finish(sc,sc===1?"התשובה נכונה ✔️":sc?"חלק מהמידע חסר.":"התשובה לא מתאימה לטקסט.",null,q.q+" ← "+q.model,`${tips.length?`<ul>${tips.map(t=>`<li>${t}</li>`).join("")}</ul>`:""}<div class="model">תשובה לדוגמה: ${en("<b>"+esc(q.model)+"</b>")}</div>`,sc===1&&!tips.length?"ok":sc?"warn":"bad"); };
+  if(q.t==="cols"){ const ins=document.querySelectorAll(".cols input"); ins.forEach(x=>x.onchange=()=>{ $("#chk").disabled=q.rows.some((r,i)=>!document.querySelector(`input[name=r${i}]:checked`)); });
+    $("#chk").onclick=()=>{ $("#chk").disabled=true; let ok=0; q.rows.forEach((r,i)=>{ const v=+document.querySelector(`input[name=r${i}]:checked`).value; const tds=document.querySelectorAll(".cols tr")[i+1].querySelectorAll("td");
+      tds[r[1]+1].classList.add("ok"); if(v===r[1]) ok++; else tds[v+1].classList.add("bad"); }); ins.forEach(x=>x.disabled=true);
+      const sc=ok/q.rows.length; finish(sc,ok===q.rows.length?"הכול נכון! ✔️":`${ok} מתוך ${q.rows.length} נכונים. התשובות הנכונות בירוק.`,null,ok<q.rows.length?"Tick the columns – "+q.rows.filter((r,i)=>+document.querySelector(`input[name=r${i}]:checked`).value!==r[1]).map(r=>r[0]+" → "+q.cols[r[1]]).join("; "):null,"",ok===q.rows.length?"ok":"warn"); }; }
+  if(q.t==="order"){ const zone=$("#zone"),bank=$("#bank"); let ord=[];
+    const render=()=>{ zone.innerHTML=ord.map((i,k)=>`<button class="oitem" data-k="${k}"><span class="n">${k+1}</span>${esc(q.items[i])}</button>`).join("");
+      bank.querySelectorAll(".oitem").forEach(b=>b.classList.toggle("used",ord.includes(+b.dataset.i)));
+      zone.querySelectorAll(".oitem").forEach(b=>b.onclick=()=>{ord.splice(+b.dataset.k,1);render();}); $("#chk").disabled=ord.length<q.items.length; };
+    bank.querySelectorAll(".oitem").forEach(b=>b.onclick=()=>{ord.push(+b.dataset.i);render();});
+    $("#chk").onclick=()=>{ $("#chk").disabled=true; let ok=0; zone.querySelectorAll(".oitem").forEach((b,k)=>{b.onclick=null;const g=ord[k]===k;b.classList.add(g?"ok":"bad");if(g)ok++;});
+      const sc=ok/q.items.length; finish(sc,sc===1?"הסדר מושלם! ✔️":`${ok} מתוך ${q.items.length} במקום הנכון.`,null,sc<1?"סדר הסיפור":null,sc<1?`<div class="model">הסדר הנכון:<ol class="en" style="text-align:left">${q.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ol></div>`:"",sc===1?"ok":"warn"); }; render(); }
+  if(q.t==="personal") $("#chk").onclick=()=>{ const v=$("#inp").value.trim(); if(!v) return; $("#inp").disabled=true; $("#chk").disabled=true; const low=" "+v.toLowerCase()+" ";
+    const sents=v.split(/(?<=[.!?])\s+/).filter(Boolean);
+    const checks=[[/\b(yes|no)\b/.test(low),"פתחת ב-Yes / No"],[!q.need||/because/.test(low),"הסברת למה – because..."],[sents.every(x=>/^[A-Z]/.test(x)),"כל משפט מתחיל באות גדולה"],[/[.!?]$/.test(v),"יש נקודה בסוף"],[!/(^|\s)i(\s|'|$)/.test(v),"המילה I כתובה באות גדולה"],[v.split(/\s+/).length>=6,"תשובה מלאה (לפחות 6 מילים)"]];
+    const pass=checks.filter(c=>c[0]).length, sc=pass===checks.length?1:pass>=checks.length-2?.5:0;
+    finish(sc,sc===1?"תשובה מצוינת! ✔️":"כמעט – בדקו:",null,null,`<ul>${checks.map(c=>`<li>${c[0]?"✅":"❌"} ${c[1]}</li>`).join("")}</ul><div class="model">דוגמה: ${en("Yes, I do. I want to go to school in Finland because the students sit on the floor and they don't get a lot of homework.")}</div>`,sc===1?"ok":"warn"); };
   if(q.t==="tfpick"){ let s1=0;
     document.querySelectorAll(".tf .opt").forEach(b=>b.onclick=()=>{
       const ok=(b.dataset.v==="true")===q.a; s1=ok?.5:0;
@@ -518,7 +692,7 @@ function summary(){
   const pct=Math.round(S.score/S.max*100),st=stars(pct); const prog=loadProg(),key=S.topic.id+"_"+S.l;
   if(prog[key]==null||pct>prog[key]){prog[key]=pct;saveProg(prog);}
   const msg=pct>=90?"מעולה! אתה מוכן! 🏆":pct>=70?"יפה מאוד! עוד קצת תרגול ⭐":pct>=50?"התחלה טובה – נסה שוב 💪":"כדאי לחזור על ההסבר ולנסות שוב 📘";
-  const nextL=S.ti>=0&&S.l<2&&pct>=70?`<button class="btn" onclick="start(${S.ti},${S.l+1})">ל${S.topic.levelNames?S.topic.levelNames[S.l+1]:"שלב ה"+LVL[S.l+1]} ←</button>`:"";
+  const nextL=S.ti>=0&&S.topic.id!=="book"&&S.l<2&&pct>=70?`<button class="btn" onclick="start(${S.ti},${S.l+1})">ל${S.topic.levelNames?S.topic.levelNames[S.l+1]:"שלב ה"+LVL[S.l+1]} ←</button>`:"";
   app.innerHTML=`<div class="qbar"><button class="back" onclick="home()">→ חזרה</button><div class="qtitle">${S.topic.icon} ${S.topic.title}<span class="badge">${lvlName()}</span></div></div>
   <div class="card sum"><div class="bigstars">${"★".repeat(st)}${"☆".repeat(3-st)}</div><div class="score">${pct}%</div><div style="font-size:20px;font-weight:700">${msg}</div>
   <div class="row" style="justify-content:center;margin-top:18px">${nextL}<button class="btn ghost" onclick="start(${S.ti},${S.l})">שוב 🔁</button><button class="btn ghost" onclick="home()">לכל הנושאים</button></div>
