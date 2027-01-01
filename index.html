@@ -160,12 +160,12 @@ const W12=[["afraid*","מפחד"],["anything","משהו / שום דבר"],["Dear
  ["to return","לחזור, להחזיר"],["saw","ראה (עבר של see)"],["several","כמה, אחדים"],["still","עדיין"],["the cold","הקור"],["thousand*","אלף"]];
 const W22=[["beautiful*","יפה"],["big","גדול"],["busy","עסוק"],["careful*","זהיר"],["clean*","נקי"],["dirty*","מלוכלך"],["fat","שמן"],["friendly","ידידותי"],["funny","מצחיק"],
  ["happy","שמח"],["interesting*","מעניין"],["nice","נחמד"],["quiet*","שקט"],["quick*","מהיר"],["sad","עצוב"],["strong*","חזק"],["thin","רזה"]];
-const W34=[["against","נגד"],["all the time","כל הזמן"],["to collect","לאסוף"],["a competition*","תחרות"],["could","יכול היה, יכולתי"],["instead*","במקום"],["to mean","להתכוון, פירושו"],
- ["a message","הודעה"],["only","רק"],["perfect*","מושלם"],["a pocket","כיס"],["so","אז, לכן / כל כך"],["tasty*","טעים"]];
-const W54=[["all sorts of","כל מיני"],["alone*","לבד"],["except for","חוץ מ..."],["to grow up","לגדול, להתבגר"],["a job","עבודה, משרה"],["to join","להצטרף"],["most*","רוב / הכי"],
- ["online*","ברשת, באינטרנט"],["to pick... up","להרים / לאסוף (מישהו)"],["reading (n)","קריאה"],["to remind*","להזכיר"],["soap*","סבון"],["a walk (n)","הליכה, טיול רגלי"],["while*","בזמן ש..."]];
-const W62=[["as... as","...כמו (as tall as = גבוה כמו)"],["a dream","חלום"],["during*","במהלך, במשך"],["each*","כל אחד"],["a helicopter","מסוק"],["huge*","ענק"],["to imagine","לדמיין"],
- ["a model","דגם, מודל"],["a piece","חתיכה, חלק"],["a police officer","שוטר, שוטרת"],["a project*","פרויקט"],["a size*","גודל, מידה"],["spare time","זמן פנוי"],["very much","מאוד"]];
+const W34=[["against","נגד"],["all the time","כל הזמן"],["to collect","לאסוף"],["a competition*","תחרות"],["could","(היה) יכול"],["instead*","במקום"],["to mean","פירושו"],
+ ["a message","הודעה"],["only","רק"],["perfect*","מושלם"],["a pocket","כיס"],["so","כך ש..., לכן"],["tasty*","טעים"]];
+const W54=[["all sorts of","כל מיני"],["alone*","לבד"],["except for","חוץ מ..."],["to grow up","לגדול, להתבגר"],["a job","עבודה, תפקיד"],["to join","להצטרף"],["most*","רוב"],
+ ["online*","באינטרנט"],["to pick (something) up","להרים (משהו)"],["reading (n)","קריאה"],["to remind*","להזכיר"],["soap*","סבון"],["walk (n)","טיול רגלי, הליכה"],["while*","בזמן, כאשר"]];
+const W62=[["as... as","כמו (as tall as = גבוה כמו)"],["dream (n)","חלום"],["during*","במשך"],["each*","כל"],["a helicopter","מסוק"],["huge*","ענק"],["to imagine","לדמיין"],
+ ["a model","דגם"],["a piece","חלק, חתיכה"],["a police officer","שוטר, שוטרת"],["a project*","פרויקט, מיזם"],["a size*","גודל, מידה"],["spare time","זמן פנוי, פנאי"],["very much","מאוד"]];
 const ALLW=[...W12,...W22,...W34,...W54,...W62];
 const clean=w=>w.replace("*","");
 const STAR=ALLW.filter(w=>w[0].includes("*")).map(([e,h])=>[clean(e),h]);
@@ -213,6 +213,10 @@ const S22=[
  {t:"mc",q:`מה ההפך של ${en("<b>quiet</b>")}?`,o:["noisy","quick","clean","careful"],enOpts:true},
 ];
 const S34=[
+ mcEn("Getting Ready – Where is pizza from?",["Italy","Japan","Israel","Brazil"]),
+ mcEn("Getting Ready – Where is Waze from?",["Israel","England","Japan","Canada"]),
+ mcEn("Getting Ready – Where is Spiderman from?",["the USA","Brazil","Australia","Italy"]),
+ mcEn("Getting Ready – Where are kangaroos from?",["Australia","Italy","Canada","Japan"]),
  mcEn("Our class won the singing ___!",["competition","pocket","message","model"]),
  mcEn("I don't like tea. Can I have juice ___?",["instead","only","against","so"]),
  mcEn("This cake is very ___. Can I have more?",["tasty","against","perfect","only"]),
@@ -228,6 +232,9 @@ const S34=[
  mcEn("What does this word ___?",["mean","collect","could","order"]),
 ];
 const S54=[
+ {t:"mc",q:`Getting Ready – מה פירוש ${en("<b>babysitting</b>")}?`,o:["שמירה על ילדים","שמירה על חיות מחמד","מכירת לימונדה","שטיפת מכוניות"]},
+ {t:"mc",q:`Getting Ready – מה פירוש ${en("<b>pet sitting</b>")}?`,o:["שמירה על חיות מחמד","שמירה על ילדים","משחק בסרט","שטיפת מכוניות"]},
+ mcEn("Which job is for kids who like cars and water?",["washing cars","selling lemonade","acting in a movie","babysitting"]),
  mcEn("I don't like to be ___. I like to be with friends.",["alone","online","most","while"]),
  mcEn("___ of the kids in my class have a phone.",["Most","Alone","While","Each"]),
  mcEn("You can buy this book ___ – on the internet.",["online","alone","instead","while"]),
@@ -238,11 +245,15 @@ const S54=[
  mcEn("When I ___, I want to be a doctor.",["grow up","pick up","join","remind"]),
  mcEn("Do you want to ___ our football team?",["join","remind","grow up","imagine"]),
  mcEn("There are ___ animals in the zoo: lions, monkeys, birds...",["all sorts of","except for","most","while"]),
- mcEn("Mom ___ me ___ from school every day at 2:00.",["picks … up","grows … up","joins … in","reminds … of"]),
+ mcEn("Please ___ your bag ___ from the floor.",["pick … up","grow … up","join … in","remind … of"]),
  mcEn("Let's go for a ___ in the park.",["walk","job","soap","reading"]),
+ mcEn("I love ___. I read a book every week.",["reading","walk","soap","job"]),
  mcEn("My sister's ___ is in a bank. She works there.",["job","walk","soap","reading"]),
 ];
 const S62=[
+ mcEn("Getting Ready – Bella builds ___. Maybe one day it can be her job!",["robots","comics","pictures","stories"]),
+ mcEn("Getting Ready – Luke draws ___.",["comics","robots","basketball","the guitar"]),
+ mcEn("Getting Ready – Carol plays ___.",["the guitar","comics","robots","pictures"]),
  mcEn("An elephant is ___. It's very, very big!",["huge","each","during","spare"]),
  mcEn("I fell asleep ___ the movie.",["during","each","huge","as"]),
  mcEn("___ student has a book.",["Each","During","Huge","Very much"]),
@@ -276,6 +287,16 @@ const TIP={afraid:"ai באמצע – כמו rain",leave:"ea = \"אי\" ארוך,
  project:"pro + ject – j ולא g",size:"z ולא s! ו-e שקטה בסוף"};
 const SPELL_HE=Object.fromEntries(STAR.map(([e,h])=>[bare(e),h]));
 const SPELL_WORDS=Object.keys(MIS);
+const READ_BETTER=[
+ {t:"mc",q:`Read Better – באיזו מילה יש <b>long i</b> שנכתב ${en("i_e")} (כמו ${en("time")})?`,o:["prize","pin","sit","big"],enOpts:true,ex:"i_e: time, prize, like – ה-e בסוף שקטה והופכת את ה-i ל\"אַיי\"."},
+ {t:"mc",q:`Read Better – באיזו מילה יש <b>long u</b> (כמו ${en("blue")})?`,o:["fruit","fun","bus","cup"],enOpts:true,ex:"long u נכתב u_e, ue או ui: use, blue, fruit."},
+ {t:"mc",q:`Read Better – באיזו מילה יש <b>long o</b> שנכתב ${en("oa")}?`,o:["road","rod","hot","top"],enOpts:true,ex:"oa: soap, boat, road."},
+ {t:"mc",q:`Read Better – באיזו מילה יש <b>long o</b> שנכתב ${en("o_e")}?`,o:["phone","pot","dog","box"],enOpts:true,ex:"o_e: alone, home, phone."},
+ {t:"mc",q:`Read Better – באיזו מילה ה-c נשמעת כמו <b>s</b> (${en("soft c")})?`,o:["city","cat","cup","car"],enOpts:true,ex:"ci / ce ← הצליל s: piece, police officer, city."},
+ {t:"mc",q:`Read Better – באיזו מילה ה-g נשמעת כמו <b>j</b> (${en("soft g")})?`,o:["page","game","go","big"],enOpts:true,ex:"gi / ge ← הצליל j: huge, imagine, page."},
+ {t:"mc",q:`Read Better – איך נשמעת ה-c במילה ${en("<b>piece</b>")}?`,o:["s","k","ch","sh"],enOpts:true,ex:"ce = הצליל s."},
+ {t:"mc",q:`Read Better – איך נשמעת ה-g במילה ${en("<b>huge</b>")}?`,o:["j","g (כמו go)","k","z"],enOpts:true,ex:"ge = הצליל j."},
+];
 function spellMC(w){w=w||pick(SPELL_WORDS);return {t:"mc",q:`איזו מילה כתובה נכון? <b>${SPELL_HE[w]}</b> ${spk(w)}`,o:[w,...MIS[w]],enOpts:true,ex:"💡 "+TIP[w],ans:`${SPELL_HE[w]} = ${w}`,skey:w};}
 function maskWord(w){const idx=[...w].map((c,i)=>i).filter(i=>i>0);const vow=idx.filter(i=>"aeiou".includes(w[i]));const n=Math.min(w.length>6?3:2,idx.length);
   const hide=new Set(sample(vow.length>=n?vow:idx,n));return [...w].map((c,i)=>hide.has(i)?"_":c).join(" ");}
@@ -491,7 +512,7 @@ const TOPICS=[
  VOC("w54","🧒","Kids at Work","עמ' 54 · 14 מילים",W54,S54),
  VOC("w62","🚁","A Model Builder","עמ' 62 · 14 מילים",W62,S62),
  {id:"spell",group:"ב. כתיבה – 30 המילים המודגשות",icon:"✍️",title:"איות: 30 המילים שצריך לדעת לכתוב",desc:"בחירה ← השלמת אותיות ← הכתבה",spell:true,
-  levels:[()=>sample(SPELL_WORDS,10).map(spellMC),()=>shuffle([...sample(SPELL_WORDS,7).map(spellFill),spellSent(),spellSent(),spellSent()]),()=>shuffle([...sample(SPELL_WORDS,7).map(spellDict),spellSent(),spellSent(),spellSent()])]},
+  levels:[()=>shuffle([...sample(SPELL_WORDS,8).map(spellMC),...sample(READ_BETTER,2)]),()=>shuffle([...sample(SPELL_WORDS,7).map(spellFill),spellSent(),spellSent(),spellSent()]),()=>shuffle([...sample(SPELL_WORDS,7).map(spellDict),spellSent(),spellSent(),spellSent()])]},
  {id:"read",group:"ג. הבנת הנקרא",icon:"📖",title:"הבנת הנקרא",desc:"3 טקסטים חדשים ברמת יחידות 1–2",levelNames:["טקסט 1","טקסט 2","טקסט 3"],
   levels:[()=>R1.map(q=>({...q,text:TEXT1})),()=>R2.map(q=>({...q,text:TEXT2})),()=>R3.map(q=>({...q,text:TEXT3}))]},
 ];
@@ -542,7 +563,13 @@ const EXPLAIN={
    <tr><td class="e">each</td><td><b>Each</b> student has a book. = לכל תלמיד יש ספר (כל אחד בנפרד)</td></tr>
    <tr><td class="e">spare time</td><td>In my <b>spare time</b> I build models. = בזמני הפנוי</td></tr>
    <tr><td class="e">very much</td><td>I love it <b>very much</b>. – בסוף המשפט</td></tr></table>`),
- spell:()=>SEC("30 המילים שצריך לדעת לכתוב",`<table class="rt"><tr><th>מילה</th><th>פירוש</th><th>טריק לאיות</th></tr>${SPELL_WORDS.map(w=>`<tr><td class="e">${w} ${spk(w)}</td><td>${SPELL_HE[w]}</td><td>${TIP[w]}</td></tr>`).join("")}</table>`)+
+ spell:()=>SEC("Read Better – כללי הצלילים מהספר",`<table class="rt"><tr><th>צליל</th><th>איך כותבים</th><th>דוגמאות מהספר</th></tr>
+   <tr><td>long i (עמ' 34)</td><td class="e">i_e</td><td class="e">time, prize, like</td></tr>
+   <tr><td>long u (עמ' 34)</td><td class="e">u_e, ue, ui</td><td class="e">use, blue, fruit</td></tr>
+   <tr><td>long o (עמ' 54)</td><td class="e">oa / o_e</td><td class="e">soap, boat, road / alone, home, phone</td></tr>
+   <tr><td>soft c = s (עמ' 62)</td><td class="e">ci, ce</td><td class="e">piece, police officer, city</td></tr>
+   <tr><td>soft g = j (עמ' 62)</td><td class="e">gi, ge</td><td class="e">huge, imagine, page</td></tr></table>
+   ${KEY("חלק מהמילים שצריך לדעת לכתוב בנויות בדיוק לפי הכללים האלה: <b>soap</b> (oa), <b>alone</b> (o_e), <b>huge</b> (ge), <b>size</b> (i_e).")}`)+SEC("30 המילים שצריך לדעת לכתוב",`<table class="rt"><tr><th>מילה</th><th>פירוש</th><th>טריק לאיות</th></tr>${SPELL_WORDS.map(w=>`<tr><td class="e">${w} ${spk(w)}</td><td>${SPELL_HE[w]}</td><td>${TIP[w]}</td></tr>`).join("")}</table>`)+
   SEC("כללי איות שחוזרים",`${KEY("<b>e שקטה בסוף</b> מאריכה את התנועה: hug ← hug<b>e</b>, lon ← alon<b>e</b>, siz<b>e</b>, whil<b>e</b>, leav<b>e</b>.")}
    ${KEY("<b>ea</b> נשמע לרוב \"אִי\": t<b>ea</b>m, cl<b>ea</b>n, r<b>ea</b>son, l<b>ea</b>ve, <b>ea</b>ch. (חריג: inst<b>ea</b>d = \"אֶ\").")}
    ${KEY("<b>oa</b> = \"אוֹ\": s<b>oa</b>p, b<b>oa</b>t. <b>ou</b> = \"אַאוּ\": ab<b>ou</b>t, th<b>ou</b>sand. <b>ai</b> = \"אֵיי\": afr<b>ai</b>d.")}
